@@ -6,8 +6,10 @@ import math
 from math import fsum, isfinite
 from pathlib import Path
 
-
-
+PROFILE_FIELDS = {
+    "hour_cet", "load_kwh_m2", "bipv_kwh_m2", "price_eur_per_kwh",
+    "present", "departing_end", "travel_kwh", "uncontrolled_kw_per_vehicle",
+}
 
 def rows(path):
     with open(path, newline="", encoding="utf-8") as file:
@@ -25,9 +27,8 @@ def configuration():
     return json.loads(Path("config.json").read_bytes())
 
 
-def validate_profile(profile, cfg, *, fixture=False):
-    allowed_lengths = (24, 8760) if fixture else (8760,)
-    if len(profile) not in allowed_lengths:
+def validate_profile(profile, cfg, *, weather_path=None):
+    if len(profile) != 8760:
         raise ValueError(f"Unexpected number of hours: {len(profile)}")
     start = datetime(cfg["year"], 1, 1)
     if datetime(cfg["year"] + 1, 1, 1) - start != timedelta(days=365):
@@ -36,7 +37,9 @@ def validate_profile(profile, cfg, *, fixture=False):
         raise ValueError("Building floor area must be positive")
     for i, row in enumerate(profile):
         time = start + timedelta(hours=i)
-        if datetime.fromisoformat(row["hour_cet"]) != time:
+        if row.keys() != PROFILE_FIELDS or any(value is None or value == "" for value in row.values()):
+            raise ValueError(f"Unexpected columns or missing values at {time}")
+        if row["hour_cet"] != time.isoformat():
             raise ValueError(f"Bad hourly clock at row {i}")
         workday = time.weekday() < 5
         present = workday and cfg["arrival_hour"] <= time.hour < cfg["departure_hour"]
@@ -49,6 +52,16 @@ def validate_profile(profile, cfg, *, fixture=False):
             value = float(row[field])
             if not math.isfinite(value) or value < 0 or (field == "price_eur_per_kwh" and value == 0):
                 raise ValueError(f"Invalid {field} at {time}")
+
+    annual_load = fsum(float(row["load_kwh_m2"]) for row in profile)
+    if not math.isclose(annual_load, cfg["office_profile"]["annual_kwh_per_m2"], rel_tol=0, abs_tol=1e-8):
+        raise ValueError(f"Annual office demand differs from the configured target: {annual_load:g} kWh/m^2")
+    if weather_path is not None:
+        hours = [start + timedelta(hours=index) for index in range(len(profile))]
+        expected = fsum(bipv_generation(hours, cfg, weather_path))
+        annual_bipv = fsum(float(row["bipv_kwh_m2"]) for row in profile)
+        if not math.isclose(annual_bipv, expected, rel_tol=0, abs_tol=1e-8):
+            raise ValueError(f"Annual BIPV generation differs from PVGIS: {annual_bipv:g} vs {expected:g} kWh/m^2")
 
 
 def vertical_south(row, ts, location, offset, albedo):
@@ -68,6 +81,27 @@ def vertical_south(row, ts, location, offset, albedo):
     direct_cos = max(0.0, s(lat)*c(decl)*c(hour_angle) - c(lat)*s(decl))
     beam = row["Gb(n)"] * direct_cos if above_horizon else 0.0
     return beam + row["Gd(h)"] / 2 + albedo * row["G(h)"] / 2
+
+
+def bipv_generation(hours, config, weather_path):
+    with gzip.open(weather_path, "rt", encoding="utf-8") as source:
+        tmy = json.load(source)
+    location = tmy["inputs"]["location"]
+    weather = tmy["outputs"]["tmy_hourly"]
+    if len(weather) != len(hours):
+        raise ValueError("Expected 8,760 UTC samples from PVGIS.")
+    for index in range(len(hours)):
+        # Fixed CET is UTC+1, so the first modeled hour wraps to the final UTC hour of the TMY.
+        utc_index = (index - 1) % len(hours)
+        utc = hours[utc_index]
+        source = weather[utc_index]
+        if source["time(UTC)"][4:] != utc.strftime("%m%d:%H%M"):
+            raise ValueError(f"PVGIS records out of order at UTC index {utc_index}.")
+        for field in ("Gb(n)", "Gd(h)", "G(h)"):
+            if not isfinite(source[field]) or source[field] < 0:
+                raise ValueError(f"Invalid PVGIS irradiance {field} at UTC {utc}.")
+        irradiance = vertical_south(source, utc, location, location["irradiance_time_offset"], config["ground_albedo"])
+        yield round(irradiance * config["bipv_efficiency"] / 1000, 9)
 
 
 def validate_inputs(config):
@@ -142,22 +176,9 @@ def generate():
     if not isfinite(tariff["peak_eur_per_kw_month"]) or tariff["peak_eur_per_kw_month"] <= 0:
         raise ValueError("The monthly peak rate must be finite and positive.")
 
-    with gzip.open("pvgis_zagreb_tmy.json.gz", "rt", encoding="utf-8") as source:
-        tmy = json.load(source)
-    location = tmy["inputs"]["location"]
-    weather = tmy["outputs"]["tmy_hourly"]
-    if len(weather) != len(hours):
-        raise ValueError("Expected 8,760 UTC samples from PVGIS.")
-    offset = location["irradiance_time_offset"]
     profile = []
-    for index, (local, weight) in enumerate(zip(hours, hourly_weights)):
-        # Fixed CET is UTC+1, so the first modeled hour wraps to the final UTC hour of the TMY.
-        utc_index = (index - 1) % len(hours)
-        utc = hours[utc_index]
-        source = weather[utc_index]
-        if source["time(UTC)"][4:] != utc.strftime("%m%d:%H%M"):
-            raise ValueError(f"PVGIS records out of order at UTC index {utc_index}.")
-        irradiance = vertical_south(source, utc, location, offset, config["ground_albedo"])
+    bipv = bipv_generation(hours, config, "pvgis_zagreb_tmy.json.gz")
+    for local, weight, generation in zip(hours, hourly_weights, bipv, strict=True):
         h = local.hour
         workday = local.weekday() < 5
         present = workday and arrival <= h < departure
@@ -168,7 +189,7 @@ def generate():
         profile.append({
             "hour_cet": local.isoformat(),
             "load_kwh_m2": base + scale * weight,
-            "bipv_kwh_m2": round(irradiance * config["bipv_efficiency"] / 1000, 9),
+            "bipv_kwh_m2": generation,
             "price_eur_per_kwh": high if vt_start <= h < vt_end else low,
             "present": int(present),
             "departing_end": int(workday and h == departure - 1),

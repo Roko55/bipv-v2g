@@ -9,6 +9,7 @@
   "includes_main_path": "../../../scripts",
   "inputfiles": [
     "config.json",
+    "pvgis_zagreb_tmy.json.gz",
     "profiles.csv",
     "spineopt_template.json"
   ],

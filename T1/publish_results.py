@@ -1,6 +1,7 @@
 """Run T1 and collect its validated results and source checksums."""
 
 import csv
+from datetime import date
 import hashlib
 import os
 import shutil
@@ -56,12 +57,20 @@ def publish(archive):
     ))
     entries = [*METADATA]
     entries.extend((path.relative_to(ROOT).as_posix(), "T1 model source or runtime lock", "") for path in model_files)
+    entries.append(("WORKFLOW.md", "T1 workflow and data documentation", ""))
+    entries.extend(
+        (path.relative_to(ROOT).as_posix(), "SpineOpt 1.1.1 license notice", "https://github.com/spine-tools/SpineOpt.jl/tree/v1.1.1")
+        for path in sorted((ROOT / "data/licenses").iterdir())
+    )
     entries.extend((f"results/{name}", "T1 Spine Toolbox: Validate and export", "") for name in RESULTS)
+    digests = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name, _, _ in entries}
+    version = hashlib.sha256("".join(digests[path.relative_to(ROOT).as_posix()] for path in model_files).encode()).hexdigest()
+    recorded_date = date.today().isoformat()
     with (ROOT / "metadata.csv").open("w", newline="", encoding="utf-8") as file:
         writer = csv.writer(file)
-        writer.writerow(("file", "source", "url", "sha256"))
+        writer.writerow(("file", "source", "url", "recorded_date", "script_version", "sha256"))
         for name, source, url in entries:
-            writer.writerow((name, source, url, hashlib.sha256((ROOT / name).read_bytes()).hexdigest()))
+            writer.writerow((name, source, url, recorded_date, f"sha256:{version}", digests[name]))
 
 
 def main():

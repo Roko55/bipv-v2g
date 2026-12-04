@@ -16,7 +16,7 @@ def build():
     ev = cfg["vehicles"]
     profile = rows("profiles.csv")
     start = datetime(cfg["year"], 1, 1)
-    validate_profile(profile, cfg, fixture=True)
+    validate_profile(profile, cfg, weather_path="pvgis_zagreb_tmy.json.gz")
     stop = start + timedelta(hours=len(profile))
     available = [int(row["present"]) for row in profile]
     departures = [int(row["departing_end"]) for row in profile]
