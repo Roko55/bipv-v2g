@@ -23,8 +23,8 @@ Use **Download raw file** on GitHub for large CSVs.
 1. In a Python 3.12 environment, install `spinetoolbox==0.10.11` and `matplotlib==3.11.2` from PyPI.
 2. In Ubuntu 24.04 (native or WSL), run `T1/julia/setup-wsl.sh` as root with the verified [Julia 1.10.10 Linux archive](https://julialang.org/downloads/oldreleases/) and the absolute Linux path to `T1/julia`. When launching Toolbox from Windows, set `BIPV_WSL_DISTRO` if the distribution name differs from `Ubuntu-24.04`.
 
-- **Spine Toolbox.** Open `T1/` and select **Project** (Shift+F9). Find the six outputs under **Validate and export → Properties → Results...**, in the newest run.
-- **Command line.** From the repository root, run `python T1/publish_results.py` with the Toolbox Python. On Ubuntu without a desktop session, set `QT_QPA_PLATFORM=offscreen`. The command runs T1, copies the six files from the new output archive to `T1/results/` and records their checksums in `T1/metadata.csv`.
+- **Command line.** From the repository root, run `python T1/publish_results.py` with the Toolbox Python. On Ubuntu without a desktop session, set `QT_QPA_PLATFORM=offscreen`. The command runs T1 and collects all six outputs in `T1/results/` with checksums in `T1/metadata.csv`.
+- **Spine Toolbox.** For a new checkout, run `python T1/publish_results.py --prepare` once to create the local Data Stores. Open `T1/` and select **Project** (Shift+F9). The newest run provides the annual CSV in **Export annual comparison** and the other five files in **Validate results**.
 
 The checksums identify the published run. The optimizer can return different hourly charging schedules with the same optimal costs and monthly peaks.
 

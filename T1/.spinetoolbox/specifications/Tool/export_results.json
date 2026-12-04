@@ -1,5 +1,5 @@
 {
-  "name": "Validate and export",
+  "name": "Validate results",
   "tooltype": "python",
   "description": "Validate energy balances, departures and costs, and export tables and charts.",
   "includes": [
@@ -17,7 +17,6 @@
   "outputfiles": [
     "hourly_results.csv",
     "vehicle_states.csv",
-    "annual_comparison.csv",
     "winter_workday.png",
     "summer_workday.png",
     "monthly_peaks.csv"

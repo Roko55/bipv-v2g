@@ -45,7 +45,7 @@ def validate_profile(profile, cfg, *, weather_path=None):
         present = workday and cfg["arrival_hour"] <= time.hour < cfg["departure_hour"]
         departing = workday and time.hour == cfg["departure_hour"] - 1
         trip = cfg["vehicles"]["daily_travel_kwh"] if workday and time.hour == cfg["departure_hour"] else 0
-        if (int(row["present"]) != int(present) or int(row["departing_end"]) != int(departing)
+        if (float(row["present"]) != int(present) or float(row["departing_end"]) != int(departing)
                 or float(row["travel_kwh"]) != trip):
             raise ValueError(f"Availability, departure or travel differs from the schedule at {time}")
         for field in ("load_kwh_m2", "bipv_kwh_m2", "uncontrolled_kw_per_vehicle", "price_eur_per_kwh"):

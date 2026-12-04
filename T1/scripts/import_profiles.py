@@ -1,22 +1,40 @@
 from datetime import datetime, timedelta
 import json
 from pathlib import Path
+import sys
 
-from spinedb_api import DatabaseMapping, import_data
+from spinedb_api import DatabaseMapping, export_data, import_data
 from spinedb_api.parameter_value import DateTime, Duration, TimeSeriesFixedResolution, TimeSeriesVariableResolution
 
-from profiles import configuration, rows, validate_profile
+from profiles import configuration, validate_profile, write_rows
 
 
 CASES = ("no_vehicles", "uncontrolled", "smart_charging", "v2g")
 
 
-def build():
+def imported_profile(url):
+    with DatabaseMapping(url) as db:
+        parameters = {name: value for _, _, name, value, _ in export_data(db)["parameter_values"]}
+    times = tuple(parameters["load_kwh_m2"].indexes)
+    profile = [{"hour_cet": str(time)} for time in times]
+    for name, series in parameters.items():
+        if tuple(series.indexes) != times:
+            raise ValueError(f"Imported timestamps differ for {name}.")
+        for row, value in zip(profile, series.values, strict=True):
+            row[name] = float(value)
+    return profile
+
+
+def build(url):
     cfg = configuration()
     ev = cfg["vehicles"]
-    profile = rows("profiles.csv")
+    profile = imported_profile(url)
     start = datetime(cfg["year"], 1, 1)
     validate_profile(profile, cfg, weather_path="pvgis_zagreb_tmy.json.gz")
+    for row in profile:
+        row["present"] = int(row["present"])
+        row["departing_end"] = int(row["departing_end"])
+    write_rows("profiles.csv", profile)
     stop = start + timedelta(hours=len(profile))
     available = [int(row["present"]) for row in profile]
     departures = [int(row["departing_end"]) for row in profile]
@@ -119,4 +137,4 @@ def build():
 
 
 if __name__ == "__main__":
-    build()
+    build(*sys.argv[1:])

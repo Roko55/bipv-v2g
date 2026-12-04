@@ -10,7 +10,6 @@
   "inputfiles": [
     "config.json",
     "pvgis_zagreb_tmy.json.gz",
-    "profiles.csv",
     "spineopt_template.json"
   ],
   "inputfiles_opt": [],

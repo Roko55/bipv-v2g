@@ -1,5 +1,6 @@
 """Run T1 and collect its validated results and source checksums."""
 
+import argparse
 import csv
 from datetime import date
 import hashlib
@@ -39,8 +40,8 @@ METADATA = (
 )
 
 
-def publish(archive):
-    artifacts = [archive / filename for filename in RESULTS]
+def publish(archive, annual_csv):
+    artifacts = [annual_csv, *(archive / filename for filename in RESULTS[1:])]
     for path in artifacts:
         if not path.is_file() or path.stat().st_size == 0:
             raise FileNotFoundError(f"Incomplete output archive: {path.name}")
@@ -49,7 +50,7 @@ def publish(archive):
     for path in artifacts:
         shutil.copyfile(path, output / path.name)
 
-    model_files = [WORKFLOW / "project.json", *sorted((WORKFLOW / "specifications/Tool").glob("*.json"))]
+    model_files = [WORKFLOW / "project.json", *sorted((WORKFLOW / "specifications").glob("*/*.json"))]
     model_files.extend(sorted((ROOT / "scripts").glob("*.py")))
     model_files.extend(sorted((ROOT / "scripts").glob("*.jl")))
     model_files.extend(ROOT / name for name in (
@@ -62,7 +63,8 @@ def publish(archive):
         (path.relative_to(ROOT).as_posix(), "SpineOpt 1.1.1 license notice", "https://github.com/spine-tools/SpineOpt.jl/tree/v1.1.1")
         for path in sorted((ROOT / "data/licenses").iterdir())
     )
-    entries.extend((f"results/{name}", "T1 Spine Toolbox: Validate and export", "") for name in RESULTS)
+    entries.append((f"results/{RESULTS[0]}", "T1 Spine Toolbox: Export annual comparison", ""))
+    entries.extend((f"results/{name}", "T1 Spine Toolbox: Validate results", "") for name in RESULTS[1:])
     digests = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name, _, _ in entries}
     version = hashlib.sha256("".join(digests[path.relative_to(ROOT).as_posix()] for path in model_files).encode()).hexdigest()
     recorded_date = date.today().isoformat()
@@ -73,18 +75,34 @@ def publish(archive):
             writer.writerow((name, source, url, recorded_date, f"sha256:{version}", digests[name]))
 
 
+def prepare_stores():
+    local = WORKFLOW / "local"
+    local.mkdir(exist_ok=True)
+    for filename in ("hourly.sqlite", "annual.sqlite"):
+        (local / filename).touch(exist_ok=True)
+
+
 def main():
-    archives = WORKFLOW / "items/validate_and_export/output"
-    previous = set(archives.glob("*/annual_comparison.csv"))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--prepare", action="store_true", help="Prepare the local Data Stores for the Toolbox GUI.")
+    args = parser.parse_args()
+    prepare_stores()
+    if args.prepare:
+        return
+    details = WORKFLOW / "items/validate_results/output"
+    annual = WORKFLOW / "items/export_annual_comparison/output"
+    previous_details = set(details.glob("*/hourly_results.csv"))
+    previous_annual = set(annual.rglob("annual_comparison.csv"))
     subprocess.run(
         [sys.executable, "-m", "spinetoolbox", "--execute-only", str(ROOT)],
         check=True,
         env=os.environ | {"PYTHONUTF8": "1"},
     )
-    new_archives = set(archives.glob("*/annual_comparison.csv")) - previous
-    if len(new_archives) != 1:
-        raise RuntimeError("Expected one new T1 output archive.")
-    publish(new_archives.pop().parent)
+    new_details = set(details.glob("*/hourly_results.csv")) - previous_details
+    new_annual = set(annual.rglob("annual_comparison.csv")) - previous_annual
+    if len(new_details) != 1 or len(new_annual) != 1:
+        raise RuntimeError("Expected one new detail archive and one annual export.")
+    publish(new_details.pop().parent, new_annual.pop())
 
 
 if __name__ == "__main__":

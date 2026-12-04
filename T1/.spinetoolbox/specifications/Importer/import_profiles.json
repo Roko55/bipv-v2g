@@ -1,0 +1,77 @@
+{
+  "name": "Import hourly profiles",
+  "description": "Read the hourly CSV as seven time-series parameters.",
+  "item_type": "Importer",
+  "mapping": {
+    "source_type": "CSVReader",
+    "selected_tables": [
+      "data"
+    ],
+    "table_options": {
+      "data": {
+        "encoding": "utf-8",
+        "has_header": true
+      }
+    },
+    "table_types": {
+      "data": {
+        "0": "datetime",
+        "1": "float",
+        "2": "float",
+        "3": "float",
+        "4": "float",
+        "5": "float",
+        "6": "float",
+        "7": "float"
+      }
+    },
+    "table_row_types": {},
+    "table_mappings": {
+      "data": [
+        {
+          "Hourly columns": {
+            "mapping": [
+              {
+                "map_type": "EntityClass",
+                "position": "hidden",
+                "value": "hourly_profile"
+              },
+              {
+                "map_type": "Entity",
+                "position": "hidden",
+                "value": "zg_office"
+              },
+              {
+                "map_type": "ParameterDefinition",
+                "position": "header"
+              },
+              {
+                "map_type": "Alternative",
+                "position": "hidden",
+                "value": "Base"
+              },
+              {
+                "map_type": "ParameterValueType",
+                "position": "hidden",
+                "value": "time_series"
+              },
+              {
+                "map_type": "IndexName",
+                "position": "hidden",
+                "value": "hour_cet"
+              },
+              {
+                "map_type": "ParameterValueIndex",
+                "position": 0
+              },
+              {
+                "map_type": "ExpandedValue",
+                "position": 1
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

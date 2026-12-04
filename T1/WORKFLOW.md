@@ -3,10 +3,15 @@
 ```mermaid
 flowchart LR
     I["Inputs<br/>Configuration and PVGIS TMY"] --> P["Hourly profiles<br/>profiles.csv"]
-    P --> D["Build input database<br/>Validate inputs and write inputs.sqlite"]
+    P --> I2["Importer<br/>Import profiles"]
+    I2 --> H["Data Store<br/>Hourly data"]
+    H --> D["Build input database<br/>Validate imported inputs and write inputs.sqlite"]
+    P -. Configuration and weather .-> D
     T["Database template<br/>SpineOpt schema"] --> D
     D --> S["SpineOpt and HiGHS<br/>Dispatch and battery states"]
-    S --> E["Validate and export<br/>Four CSVs and two PNGs"]
+    S --> V["Validate results<br/>Three CSVs and two charts"]
+    V --> A["Data Store<br/>Annual indicators"]
+    A --> E["Exporter<br/>Annual comparison CSV"]
 ```
 
 ## Hourly input
@@ -23,7 +28,7 @@ flowchart LR
 | `travel_kwh` | Travel energy in kWh per vehicle, applied in the first interval away |
 | `uncontrolled_kw_per_vehicle` | Fixed mean grid-side charging power in kW per vehicle |
 
-The weather calculation projects PVGIS irradiance onto a vertical south-facing window, then applies the configured glazing efficiency. The checker verifies the exact column schema, populated values, hourly clock and schedule. It compares annual office demand with the configured target and annual BIPV with a calculation from the source weather. **Build input database** runs these checks before opening the database. To check a copy of the input independently, run `python T1/scripts/validate_profile.py PATH_TO_PROFILES_CSV` from the repository root.
+The weather calculation projects PVGIS irradiance onto a vertical south-facing window, then applies the configured glazing efficiency. The native **Import profiles** item maps the CSV's numeric columns to time-series parameters in **Hourly data**. **Build input database** reads that database and checks the column schema, populated values, hourly clock and schedule. It compares annual office demand with the configured target and annual BIPV with a calculation from the source weather. To check a copy of the input independently, run `python T1/scripts/validate_profile.py PATH_TO_PROFILES_CSV` from the repository root.
 
 ## SQLite and scenarios
 
@@ -35,9 +40,9 @@ The weather calculation projects PVGIS irradiance onto a vertical south-facing w
 | Alternatives and scenarios | Shared `Base` parameters plus `no_vehicles`, `uncontrolled`, `smart_charging` or `v2g` overrides |
 | `report` | Hourly unit flows and battery states. SpineOpt writes results to `results.sqlite` and the solver step exposes dispatch and status to the final validator. |
 
-The database builder converts energy per unit area to whole-building values. In a one-hour interval, the numeric sum of the mean kW values gives energy in kWh. The final block checks building and battery balances, state and power limits, departure energy and scenario costs before exporting the tables and charts. The database import and result export use Python Tool items in the Toolbox workflow.
+The database builder converts energy per unit area to whole-building values. In a one-hour interval, mean power in kW has the same numerical value as energy in kWh. **Validate results** checks balances, limits, departures and costs. It writes the detailed tables and charts, and saves the annual metrics to **Annual indicators**. The native **Export annual comparison** item writes the annual CSV from that Data Store. The two Data Stores are local working databases and are refreshed each run.
 
-The published run was verified with the standard PyPI installation of Spine Toolbox 0.10.11 in a clean Python 3.12 environment on Ubuntu 24.04 in WSL. Both SQLite databases passed integrity checks. All four scenarios were optimal, with 35,040 hourly building balances and 3,915 compliant vehicle departures.
+The published run was verified with the standard PyPI installation of Spine Toolbox 0.10.11 in a clean Python 3.12 environment on Ubuntu 24.04 in WSL. All four SQLite databases passed integrity checks. All four scenarios were optimal, with 35,040 hourly building balances and 3,915 compliant vehicle departures.
 
 ## File provenance
 

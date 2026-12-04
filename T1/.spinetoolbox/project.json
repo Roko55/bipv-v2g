@@ -27,6 +27,20 @@
           "relative": true,
           "path": ".spinetoolbox/specifications/Tool/export_results.json"
         }
+      ],
+      "Importer": [
+        {
+          "type": "path",
+          "relative": true,
+          "path": ".spinetoolbox/specifications/Importer/import_profiles.json"
+        }
+      ],
+      "Exporter": [
+        {
+          "type": "path",
+          "relative": true,
+          "path": ".spinetoolbox/specifications/Exporter/export_annual.json"
+        }
       ]
     },
     "connections": [
@@ -42,9 +56,34 @@
         ]
       },
       {
-        "name": "Hourly profiles → Build input database",
+        "name": "Hourly profiles → Import profiles",
         "from": [
           "Hourly profiles",
+          "right"
+        ],
+        "to": [
+          "Import profiles",
+          "left"
+        ]
+      },
+      {
+        "name": "Import profiles → Hourly data",
+        "from": [
+          "Import profiles",
+          "right"
+        ],
+        "to": [
+          "Hourly data",
+          "left"
+        ],
+        "options": {
+          "purge_before_writing": true
+        }
+      },
+      {
+        "name": "Hourly data → Build input database",
+        "from": [
+          "Hourly data",
           "right"
         ],
         "to": [
@@ -53,10 +92,21 @@
         ]
       },
       {
+        "name": "Hourly profiles → Build input database",
+        "from": [
+          "Hourly profiles",
+          "bottom"
+        ],
+        "to": [
+          "Build input database",
+          "bottom"
+        ]
+      },
+      {
         "name": "Database template → Build input database",
         "from": [
           "Database template",
-          "bottom"
+          "right"
         ],
         "to": [
           "Build input database",
@@ -75,13 +125,38 @@
         ]
       },
       {
-        "name": "SpineOpt and HiGHS → Validate and export",
+        "name": "SpineOpt and HiGHS → Validate results",
         "from": [
           "SpineOpt and HiGHS",
           "right"
         ],
         "to": [
-          "Validate and export",
+          "Validate results",
+          "left"
+        ]
+      },
+      {
+        "name": "Validate results → Annual indicators",
+        "from": [
+          "Validate results",
+          "right"
+        ],
+        "to": [
+          "Annual indicators",
+          "left"
+        ],
+        "options": {
+          "purge_before_writing": true
+        }
+      },
+      {
+        "name": "Annual indicators → Export annual comparison",
+        "from": [
+          "Annual indicators",
+          "right"
+        ],
+        "to": [
+          "Export annual comparison",
           "left"
         ]
       }
@@ -91,7 +166,7 @@
   "items": {
     "Inputs": {
       "type": "Data Connection",
-      "x": -420,
+      "x": -600,
       "y": 0,
       "description": "Zagreb typical meteorological year from PVGIS and synthetic model assumptions.",
       "file_references": [
@@ -110,8 +185,8 @@
     },
     "Database template": {
       "type": "Data Connection",
-      "x": -20,
-      "y": -145,
+      "x": -145,
+      "y": -180,
       "description": "SpineOpt 1.1.1 database schema.",
       "file_references": [
         {
@@ -125,7 +200,7 @@
     "Hourly profiles": {
       "type": "Tool",
       "description": "Generate 8,760 hourly records in fixed CET from weather data and schedules.",
-      "x": -220,
+      "x": -450,
       "y": 0,
       "specification": "Hourly profiles",
       "execute_in_work": true,
@@ -136,18 +211,23 @@
     "Build input database": {
       "type": "Tool",
       "description": "Import hourly parameters and four scenarios into a Spine database.",
-      "x": -20,
+      "x": 0,
       "y": 0,
       "specification": "Build input database",
       "execute_in_work": true,
-      "cmd_line_args": [],
+      "cmd_line_args": [
+        {
+          "type": "resource",
+          "arg": "db_url@Hourly data"
+        }
+      ],
       "kill_completed_processes": true,
       "log_process_output": true
     },
     "SpineOpt and HiGHS": {
       "type": "Tool",
       "description": "Solve four scenarios in SpineOpt using HiGHS.",
-      "x": 185,
+      "x": 150,
       "y": 0,
       "specification": "SpineOpt and HiGHS",
       "execute_in_work": true,
@@ -155,16 +235,83 @@
       "kill_completed_processes": true,
       "log_process_output": true
     },
-    "Validate and export": {
+    "Validate results": {
       "type": "Tool",
-      "description": "Validate energy balances, departures and costs, and export tables and charts.",
-      "x": 390,
+      "description": "Check balances and write annual indicators, detailed tables and charts.",
+      "x": 300,
       "y": 0,
-      "specification": "Validate and export",
+      "specification": "Validate results",
       "execute_in_work": true,
-      "cmd_line_args": [],
+      "cmd_line_args": [
+        {
+          "type": "resource",
+          "arg": "db_url@Annual indicators"
+        }
+      ],
       "kill_completed_processes": true,
       "log_process_output": true
+    },
+    "Import profiles": {
+      "type": "Importer",
+      "description": "Import the hourly CSV into the Spine Data Store.",
+      "x": -300,
+      "y": 0,
+      "specification": "Import hourly profiles",
+      "file_selection": [
+        [
+          "profiles.csv",
+          true
+        ]
+      ],
+      "cancel_on_error": true,
+      "on_conflict": "replace"
+    },
+    "Hourly data": {
+      "type": "Data Store",
+      "description": "Hourly series imported from the validated profiles CSV.",
+      "x": -150,
+      "y": 0,
+      "url": {
+        "dialect": "sqlite",
+        "host": "",
+        "port": "",
+        "database": {
+          "type": "path",
+          "relative": true,
+          "path": ".spinetoolbox/local/hourly.sqlite"
+        }
+      }
+    },
+    "Annual indicators": {
+      "type": "Data Store",
+      "description": "Validated annual indicators by scenario.",
+      "x": 450,
+      "y": 0,
+      "url": {
+        "dialect": "sqlite",
+        "host": "",
+        "port": "",
+        "database": {
+          "type": "path",
+          "relative": true,
+          "path": ".spinetoolbox/local/annual.sqlite"
+        }
+      }
+    },
+    "Export annual comparison": {
+      "type": "Exporter",
+      "description": "Write annual_comparison.csv from the annual indicators database.",
+      "x": 600,
+      "y": 0,
+      "specification": "Export annual comparison",
+      "output_time_stamps": true,
+      "cancel_on_error": true,
+      "output_labels": [
+        {
+          "in_label": "db_url@Annual indicators",
+          "out_label": "annual_comparison.csv"
+        }
+      ]
     }
   }
 }

@@ -1,0 +1,46 @@
+{
+  "name": "Export annual comparison",
+  "description": "Export annual scenario metrics to CSV.",
+  "item_type": "Exporter",
+  "output_format": "csv",
+  "mappings": {
+    "annual_comparison": {
+      "type": "entity_parameter_values",
+      "mapping": [
+        {
+          "map_type": "EntityClass",
+          "position": "hidden"
+        },
+        {
+          "map_type": "ParameterDefinition",
+          "position": -1
+        },
+        {
+          "map_type": "ParameterValueList",
+          "position": "hidden",
+          "ignorable": true
+        },
+        {
+          "map_type": "Entity",
+          "position": 0,
+          "header": "case"
+        },
+        {
+          "map_type": "Alternative",
+          "position": "hidden"
+        },
+        {
+          "map_type": "ParameterValueType",
+          "position": "hidden"
+        },
+        {
+          "map_type": "ParameterValue",
+          "position": 1
+        }
+      ],
+      "enabled": true,
+      "always_export_header": true,
+      "use_fixed_table_name": true
+    }
+  }
+}

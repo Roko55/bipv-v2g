@@ -4,6 +4,9 @@ import json
 import math
 from pathlib import Path
 from statistics import median
+import sys
+
+from spinedb_api import DatabaseMapping, import_data
 
 from profiles import configuration, rows, validate_profile, write_rows
 
@@ -212,14 +215,32 @@ def plot(profile, site_rows):
         plt.close(fig)
 
 
-def export():
+def save_annual(url, summary):
+    entity_class = "charging_case"
+    parameters = [name for name in summary[0] if name != "case"]
+    with DatabaseMapping(url) as db:
+        _, errors = import_data(
+            db, alternatives=["Base"], entity_classes=[(entity_class, ())],
+            entities=[(entity_class, row["case"]) for row in summary],
+            parameter_definitions=[(entity_class, name) for name in parameters],
+            parameter_values=[
+                (entity_class, row["case"], name, row[name], "Base")
+                for row in summary for name in parameters
+            ],
+        )
+        if errors:
+            raise ValueError(errors)
+        db.commit_session("Save annual indicators")
+
+
+def export(url):
     profile, site_rows, vehicle_rows, summary = calculate()
     write_rows("hourly_results.csv", site_rows)
     write_rows("vehicle_states.csv", vehicle_rows)
-    write_rows("annual_comparison.csv", summary)
+    save_annual(url, summary)
     plot(profile, site_rows)
     print("Verified 8,760 hourly balances in each case and exported figures and CSVs.")
 
 
 if __name__ == "__main__":
-    export()
+    export(*sys.argv[1:])
