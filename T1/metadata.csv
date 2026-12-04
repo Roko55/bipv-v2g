@@ -1,0 +1,24 @@
+file,source,url,sha256
+config.json,"Synthetic Zagreb office, PVGIS weather and 2025 Croatian network tariff assumptions",https://www.hep.hr/ods/UserDocsImages/dokumenti/NTS01012025/poduzetnistvo_NTS_01012025.pdf,079b6f90e7d2eecb04ac2786d545360e97b14f714251341d1f40822490b8dcd6
+data/pvgis_zagreb_tmy.json.gz,"European Commission JRC PVGIS 5.3 typical meteorological year, SARAH3, Zagreb",https://re.jrc.ec.europa.eu/api/v5_3/tmy?lat=45.8150&lon=15.9819&outputformat=json,788bf809d299b817ec3e91289a570eafbf6de2aa19fe740c910fd3227c72ace9
+data/spineopt_template.json,Official SpineOpt 1.1.1 template,https://github.com/spine-tools/SpineOpt.jl/blob/v1.1.1/templates/spineopt_template.json,29c5c335113555b4329ac5c3cfa22c68f6661f9cac8b4062b29a0c18a5e87d95
+.spinetoolbox/project.json,T1 model source or runtime lock,,f0b6840a2f2a925c33a0f0563fd46cfe597157fcdc9663eab2c01fd19dc060ca
+.spinetoolbox/specifications/Tool/export_results.json,T1 model source or runtime lock,,d64521389e67b694278763bdde37275c306261c4a3b4233bd81a0c749fe9ed8a
+.spinetoolbox/specifications/Tool/import_profiles.json,T1 model source or runtime lock,,c6c7ea86638bb226d32bdba05b82193acf89d7b9370f2e830a7e23fbf854c1a7
+.spinetoolbox/specifications/Tool/profiles.json,T1 model source or runtime lock,,b1ae2c34246640e2b298d4c90f0565a646f21260f9b13ac144d9dc239a43ff7e
+.spinetoolbox/specifications/Tool/run_solver.json,T1 model source or runtime lock,,5fd28793ad47f34d863f6ff68831db818e93701ae4359f54287563c861163ee2
+scripts/export_results.py,T1 model source or runtime lock,,8bc7479d7dada7e8ad1a58c65e517a81f67bfad67bb792c74b776138cb8d4c57
+scripts/import_profiles.py,T1 model source or runtime lock,,59b2bf1efa3e7346e19893adc4adfed83b746e24c07ade6b89b20d1bae573a94
+scripts/profiles.py,T1 model source or runtime lock,,bba6056d295381fbd4ad248dcb3534c64f1469d6dccf30271cb1402894233d0f
+scripts/run_solver.py,T1 model source or runtime lock,,12d71d85118b0c840fcaba1e77fdddc513aac314ed4bbca351c3f1757930c8c2
+scripts/solve_model.jl,T1 model source or runtime lock,,afa23aecb78cf705bdb3272e2c69a5ec365e97bc8726566144e666d0c7774a61
+julia/Project.toml,T1 model source or runtime lock,,8903b079b50dcc07b1c5ce518a4e99ce5697799149cd9d5e6c740712446578b2
+julia/Manifest.toml,T1 model source or runtime lock,,e91385e4cc953d9d9066cb532e79c601459bd89d5cb04004e37d89fd00e111db
+julia/setup-wsl.sh,T1 model source or runtime lock,,81a7e4099a345348946dc2b2706d905a452331f1dd7d439536c7b1b3243c0297
+publish_results.py,T1 model source or runtime lock,,0a8df2b41031bde2c5ef0801c1055b6a3b7a6ea469e291986905fcb715e026a0
+results/annual_comparison.csv,T1 Spine Toolbox: Validate and export,,f5e2320046a8c412628dc38e4787e81194e22a22812c37882a891ecd7a96ecba
+results/monthly_peaks.csv,T1 Spine Toolbox: Validate and export,,0fc867f1e11902395622437113ad4aedef80220aeaca766ab307c87d7b5e712e
+results/hourly_results.csv,T1 Spine Toolbox: Validate and export,,96fa36d2d2d5d6127e227c4583e7c4ab2cd83577b90f190aa5656461eecdee48
+results/vehicle_states.csv,T1 Spine Toolbox: Validate and export,,e136ac69eb49045966e710f01ece52b42168c39c7ddd37db763778c7bbb87298
+results/winter_workday.png,T1 Spine Toolbox: Validate and export,,1916da2881ec415c081f4ac113b597a479c1e622109dffbfa375371628225923
+results/summer_workday.png,T1 Spine Toolbox: Validate and export,,b886b7dbc631d4b2486f2887919c750c133de97bcad9437d57d7c4729f00f65a
