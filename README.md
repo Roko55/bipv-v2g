@@ -26,6 +26,8 @@ Use **Download raw file** on GitHub for large CSVs.
 - **Spine Toolbox.** Open `T1/` and select **Project** (Shift+F9). Find the six outputs under **Validate and export → Properties → Results...**, in the newest run.
 - **Command line.** From the repository root, run `python T1/publish_results.py` with the Toolbox Python. It runs T1, copies the six files from the new output archive to `T1/results/` and records their checksums in `T1/metadata.csv`.
 
+The checksums identify the published run. The optimizer can return different hourly charging schedules with the same optimal costs and monthly peaks.
+
 The [2025 network tariff](https://www.hep.hr/ods/UserDocsImages/dokumenti/NTS01012025/poduzetnistvo_NTS_01012025.pdf#page=2) charges for each month's maximum grid import during the day tariff period. The model approximates the applicable metering interval with hourly data and uses the [Eurostat Croatian business benchmark](https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table?lang=en) for the energy price. Weather comes from [JRC PVGIS](https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en) using [CM SAF SARAH-3](https://doi.org/10.5676/EUM_SAF_CM/SARAH/V003). [SpineOpt license notices](T1/data/licenses).
 
 ## Project layout
