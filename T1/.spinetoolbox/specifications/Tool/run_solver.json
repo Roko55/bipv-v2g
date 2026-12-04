@@ -1,0 +1,25 @@
+{
+  "name": "SpineOpt and HiGHS",
+  "tooltype": "python",
+  "description": "Solve four scenarios in SpineOpt using HiGHS.",
+  "includes": [
+    "run_solver.py",
+    "solve_model.jl"
+  ],
+  "includes_main_path": "../../../scripts",
+  "inputfiles": [
+    "inputs.sqlite",
+    "config.json",
+    "profiles.csv"
+  ],
+  "inputfiles_opt": [],
+  "outputfiles": [
+    "results.sqlite",
+    "flows_and_states.csv",
+    "solver_status.json",
+    "spineopt.log",
+    "config.json",
+    "profiles.csv"
+  ],
+  "cmdline_args": []
+}

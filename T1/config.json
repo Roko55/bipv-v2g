@@ -1,0 +1,40 @@
+{
+  "year": 2025,
+  "site": "Zagreb",
+  "floor_area_m2": 2000,
+  "glazing_m2": 163.8,
+  "bipv_efficiency": 0.06,
+  "ground_albedo": 0.2,
+  "import_limit_kw": 90,
+  "arrival_hour": 8,
+  "departure_hour": 16,
+  "office_profile": {
+    "annual_kwh_per_m2": 70,
+    "base_w_per_m2": 4,
+    "weekday_hourly_weights": [
+      0, 0, 0, 0, 0, 0, 0, 0.25, 0.65, 1, 1, 1,
+      0.85, 1, 1, 1, 0.8, 0.4, 0.1, 0, 0, 0, 0, 0
+    ]
+  },
+  "price_eur_per_kwh": 0.18,
+  "red_tariff": {
+    "high_start_cet": 7,
+    "high_end_cet": 21,
+    "high_network_eur_per_kwh": 0.032702,
+    "low_network_eur_per_kwh": 0.014864,
+    "peak_eur_per_kw_month": 5.797
+  },
+  "vehicles": {
+    "count": 5,
+    "capacity_kwh": 60,
+    "arrival_reference_kwh": 30,
+    "minimum_kwh": 12,
+    "departure_minimum_kwh": 36,
+    "daily_travel_kwh": 6,
+    "charge_limit_kw": 7,
+    "discharge_limit_kw": 7,
+    "charge_efficiency": 0.92,
+    "discharge_efficiency": 0.92,
+    "degradation_eur_per_kwh_discharged": 0.03
+  }
+}

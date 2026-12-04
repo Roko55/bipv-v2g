@@ -1,0 +1,22 @@
+{
+  "name": "Build input database",
+  "tooltype": "python",
+  "description": "Import hourly parameters and four scenarios into a Spine database.",
+  "includes": [
+    "import_profiles.py",
+    "profiles.py"
+  ],
+  "includes_main_path": "../../../scripts",
+  "inputfiles": [
+    "config.json",
+    "profiles.csv",
+    "spineopt_template.json"
+  ],
+  "inputfiles_opt": [],
+  "outputfiles": [
+    "inputs.sqlite",
+    "config.json",
+    "profiles.csv"
+  ],
+  "cmdline_args": []
+}

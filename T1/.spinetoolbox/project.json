@@ -1,0 +1,170 @@
+{
+  "project": {
+    "version": 13,
+    "description": "T1: BIPV glazing and workplace EV charging in Zagreb",
+    "settings": {
+      "enable_execute_all": true
+    },
+    "specifications": {
+      "Tool": [
+        {
+          "type": "path",
+          "relative": true,
+          "path": ".spinetoolbox/specifications/Tool/profiles.json"
+        },
+        {
+          "type": "path",
+          "relative": true,
+          "path": ".spinetoolbox/specifications/Tool/import_profiles.json"
+        },
+        {
+          "type": "path",
+          "relative": true,
+          "path": ".spinetoolbox/specifications/Tool/run_solver.json"
+        },
+        {
+          "type": "path",
+          "relative": true,
+          "path": ".spinetoolbox/specifications/Tool/export_results.json"
+        }
+      ]
+    },
+    "connections": [
+      {
+        "name": "Inputs → Hourly profiles",
+        "from": [
+          "Inputs",
+          "right"
+        ],
+        "to": [
+          "Hourly profiles",
+          "left"
+        ]
+      },
+      {
+        "name": "Hourly profiles → Build input database",
+        "from": [
+          "Hourly profiles",
+          "right"
+        ],
+        "to": [
+          "Build input database",
+          "left"
+        ]
+      },
+      {
+        "name": "Database template → Build input database",
+        "from": [
+          "Database template",
+          "bottom"
+        ],
+        "to": [
+          "Build input database",
+          "top"
+        ]
+      },
+      {
+        "name": "Build input database → SpineOpt and HiGHS",
+        "from": [
+          "Build input database",
+          "right"
+        ],
+        "to": [
+          "SpineOpt and HiGHS",
+          "left"
+        ]
+      },
+      {
+        "name": "SpineOpt and HiGHS → Validate and export",
+        "from": [
+          "SpineOpt and HiGHS",
+          "right"
+        ],
+        "to": [
+          "Validate and export",
+          "left"
+        ]
+      }
+    ],
+    "jumps": []
+  },
+  "items": {
+    "Inputs": {
+      "type": "Data Connection",
+      "x": -420,
+      "y": 0,
+      "description": "Zagreb typical meteorological year from PVGIS and synthetic model assumptions.",
+      "file_references": [
+        {
+          "type": "path",
+          "relative": true,
+          "path": "config.json"
+        },
+        {
+          "type": "path",
+          "relative": true,
+          "path": "data/pvgis_zagreb_tmy.json.gz"
+        }
+      ],
+      "db_references": []
+    },
+    "Database template": {
+      "type": "Data Connection",
+      "x": -20,
+      "y": -145,
+      "description": "SpineOpt 1.1.1 database schema.",
+      "file_references": [
+        {
+          "type": "path",
+          "relative": true,
+          "path": "data/spineopt_template.json"
+        }
+      ],
+      "db_references": []
+    },
+    "Hourly profiles": {
+      "type": "Tool",
+      "description": "Generate 8,760 hourly records in fixed CET from weather data and schedules.",
+      "x": -220,
+      "y": 0,
+      "specification": "Hourly profiles",
+      "execute_in_work": true,
+      "cmd_line_args": [],
+      "kill_completed_processes": true,
+      "log_process_output": true
+    },
+    "Build input database": {
+      "type": "Tool",
+      "description": "Import hourly parameters and four scenarios into a Spine database.",
+      "x": -20,
+      "y": 0,
+      "specification": "Build input database",
+      "execute_in_work": true,
+      "cmd_line_args": [],
+      "kill_completed_processes": true,
+      "log_process_output": true
+    },
+    "SpineOpt and HiGHS": {
+      "type": "Tool",
+      "description": "Solve four scenarios in SpineOpt using HiGHS.",
+      "x": 185,
+      "y": 0,
+      "specification": "SpineOpt and HiGHS",
+      "execute_in_work": true,
+      "cmd_line_args": [],
+      "kill_completed_processes": true,
+      "log_process_output": true
+    },
+    "Validate and export": {
+      "type": "Tool",
+      "description": "Validate energy balances, departures and costs, and export tables and charts.",
+      "x": 390,
+      "y": 0,
+      "specification": "Validate and export",
+      "execute_in_work": true,
+      "cmd_line_args": [],
+      "kill_completed_processes": true,
+      "log_process_output": true
+    }
+  }
+}

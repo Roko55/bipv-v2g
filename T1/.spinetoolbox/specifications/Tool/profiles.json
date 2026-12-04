@@ -1,0 +1,19 @@
+{
+  "name": "Hourly profiles",
+  "tooltype": "python",
+  "description": "Zagreb weather, office demand, vehicles and tariff.",
+  "includes": [
+    "profiles.py"
+  ],
+  "includes_main_path": "../../../scripts",
+  "inputfiles": [
+    "config.json",
+    "pvgis_zagreb_tmy.json.gz"
+  ],
+  "inputfiles_opt": [],
+  "outputfiles": [
+    "config.json",
+    "profiles.csv"
+  ],
+  "cmdline_args": []
+}

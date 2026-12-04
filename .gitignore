@@ -1,0 +1,7 @@
+.spinetoolbox/items/
+.spinetoolbox/local/
+**/.spinetoolbox/items/
+**/.spinetoolbox/local/
+__pycache__/
+.venv/
+*.pyc

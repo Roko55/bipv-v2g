@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.csv -text whitespace=cr-at-eol
+*.gz -text
+*.png -text
+T1/data/spineopt_template.json -text whitespace=cr-at-eol
