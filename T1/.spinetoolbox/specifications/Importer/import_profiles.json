@@ -1,6 +1,6 @@
 {
   "name": "Import hourly profiles",
-  "description": "Read the hourly CSV as seven time-series parameters.",
+  "description": "Import seven dated CSV profiles as time-series parameters.",
   "item_type": "Importer",
   "mapping": {
     "source_type": "CSVReader",
@@ -16,13 +16,7 @@
     "table_types": {
       "data": {
         "0": "datetime",
-        "1": "float",
-        "2": "float",
-        "3": "float",
-        "4": "float",
-        "5": "float",
-        "6": "float",
-        "7": "float"
+        "1": "float"
       }
     },
     "table_row_types": {},

@@ -6,10 +6,18 @@ import math
 from math import fsum, isfinite
 from pathlib import Path
 
-PROFILE_FIELDS = {
-    "hour_cet", "load_kwh_m2", "bipv_kwh_m2", "price_eur_per_kwh",
-    "present", "departing_end", "travel_kwh", "uncontrolled_kw_per_vehicle",
+WEATHER_FILE = "pvgis_zagreb_south_tmy.json.gz"
+INPUT_FILES = {
+    "load_kwh_m2": "load_ZG_POS1_NA_NA.csv",
+    "bipv_kwh_m2": "bipv_ZG_POS1_J_demo.csv",
+    "price_eur_per_kwh": "price_ZG_POS1_NA_NA.csv",
+    "present": "present_ZG_POS1_NA_NA.csv",
+    "departing_end": "departing_ZG_POS1_NA_NA.csv",
+    "travel_kwh": "travel_ZG_POS1_NA_NA.csv",
+    "uncontrolled_kw_per_vehicle": "uncontrolled_ZG_POS1_NA_NA.csv",
 }
+PROFILE_FIELDS = {"hour_cet", *INPUT_FILES}
+
 
 def rows(path):
     with open(path, newline="", encoding="utf-8") as file:
@@ -64,30 +72,10 @@ def validate_profile(profile, cfg, *, weather_path=None):
             raise ValueError(f"Annual BIPV generation differs from PVGIS: {annual_bipv:g} vs {expected:g} kWh/m^2")
 
 
-def vertical_south(row, ts, location, offset, albedo):
-    # Fractional-year approximation for solar declination and equation of time.
-    # Geometry is evaluated at the irradiance's native UTC sampling offset.
-    lat = math.radians(location["latitude"])
-    h = ts.hour + offset
-    phase = 2 * math.pi / 365 * (ts.timetuple().tm_yday - 1 + (h - 12) / 24)
-    c, s = math.cos, math.sin
-    eot = 229.18 * (0.000075 + 0.001868*c(phase) - 0.032077*s(phase)
-                    - 0.014615*c(2*phase) - 0.040849*s(2*phase))
-    decl = (0.006918 - 0.399912*c(phase) + 0.070257*s(phase)
-            - 0.006758*c(2*phase) + 0.000907*s(2*phase)
-            - 0.002697*c(3*phase) + 0.00148*s(3*phase))
-    hour_angle = math.radians((h * 60 + eot + 4 * location["longitude"]) / 4 - 180)
-    above_horizon = s(lat)*s(decl) + c(lat)*c(decl)*c(hour_angle) > 0
-    direct_cos = max(0.0, s(lat)*c(decl)*c(hour_angle) - c(lat)*s(decl))
-    beam = row["Gb(n)"] * direct_cos if above_horizon else 0.0
-    return beam + row["Gd(h)"] / 2 + albedo * row["G(h)"] / 2
-
-
 def bipv_generation(hours, config, weather_path):
     with gzip.open(weather_path, "rt", encoding="utf-8") as source:
         tmy = json.load(source)
-    location = tmy["inputs"]["location"]
-    weather = tmy["outputs"]["tmy_hourly"]
+    weather = tmy["outputs"]["hourly"]
     if len(weather) != len(hours):
         raise ValueError("Expected 8,760 UTC samples from PVGIS.")
     for index in range(len(hours)):
@@ -95,12 +83,13 @@ def bipv_generation(hours, config, weather_path):
         utc_index = (index - 1) % len(hours)
         utc = hours[utc_index]
         source = weather[utc_index]
-        if source["time(UTC)"][4:] != utc.strftime("%m%d:%H%M"):
+        if source["time"][4:11] != utc.strftime("%m%d:%H"):
             raise ValueError(f"PVGIS records out of order at UTC index {utc_index}.")
-        for field in ("Gb(n)", "Gd(h)", "G(h)"):
+        components = ("Gb(i)", "Gd(i)", "Gr(i)")
+        for field in components:
             if not isfinite(source[field]) or source[field] < 0:
                 raise ValueError(f"Invalid PVGIS irradiance {field} at UTC {utc}.")
-        irradiance = vertical_south(source, utc, location, location["irradiance_time_offset"], config["ground_albedo"])
+        irradiance = fsum(source[field] for field in components)
         yield round(irradiance * config["bipv_efficiency"] / 1000, 9)
 
 
@@ -112,9 +101,8 @@ def validate_inputs(config):
     for field in ("glazing_m2", "import_limit_kw"):
         if not isfinite(config[field]) or config[field] < 0:
             raise ValueError(f"{field} must be finite and nonnegative.")
-    for field in ("ground_albedo", "bipv_efficiency"):
-        if not 0 <= config[field] <= 1:
-            raise ValueError(f"{field} must be a fraction from zero to one.")
+    if not 0 <= config["bipv_efficiency"] <= 1:
+        raise ValueError("bipv_efficiency must be a fraction from zero to one.")
     if not 0 <= config["arrival_hour"] < config["departure_hour"] < 24:
         raise ValueError("The departure must follow arrival within the same day.")
 
@@ -177,7 +165,7 @@ def generate():
         raise ValueError("The monthly peak rate must be finite and positive.")
 
     profile = []
-    bipv = bipv_generation(hours, config, "pvgis_zagreb_tmy.json.gz")
+    bipv = bipv_generation(hours, config, WEATHER_FILE)
     for local, weight, generation in zip(hours, hourly_weights, bipv, strict=True):
         h = local.hour
         workday = local.weekday() < 5
@@ -197,7 +185,8 @@ def generate():
             "uncontrolled_kw_per_vehicle": round(fixed_kw, 9),
         })
     validate_profile(profile, config)
-    write_rows("profiles.csv", profile)
+    for field, filename in INPUT_FILES.items():
+        write_rows(filename, [{"hour_cet": row["hour_cet"], field: row[field]} for row in profile])
     print(f"Generated {len(profile)} hourly profiles in fixed CET.")
 
 

@@ -4,7 +4,7 @@ Spine Toolbox workflows for building-integrated photovoltaics (BIPV) and bidirec
 
 ## T1 · Zagreb office
 
-T1 compares a synthetic office with no EVs, immediate charging, smart charging and bidirectional EV charging. It uses PVGIS typical-year weather, the 2025 weekday calendar in fixed CET, and hourly estimates of energy, monthly peak demand and battery wear costs.
+T1 compares a synthetic office with no EVs, immediate charging, smart charging and bidirectional EV charging. It uses direct PVGIS irradiance for a south-facing vertical plane, the 2025 weekday calendar in fixed CET, and hourly estimates of energy, monthly peak demand and battery wear costs.
 
 | Output | File |
 |---|---|

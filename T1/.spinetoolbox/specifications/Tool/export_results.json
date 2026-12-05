@@ -9,7 +9,7 @@
   "includes_main_path": "../../../scripts",
   "inputfiles": [
     "config.json",
-    "profiles.csv",
+    "model_inputs.csv",
     "flows_and_states.csv",
     "solver_status.json"
   ],

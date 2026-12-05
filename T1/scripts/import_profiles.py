@@ -6,7 +6,7 @@ import sys
 from spinedb_api import DatabaseMapping, export_data, import_data
 from spinedb_api.parameter_value import DateTime, Duration, TimeSeriesFixedResolution, TimeSeriesVariableResolution
 
-from profiles import configuration, validate_profile, write_rows
+from profiles import WEATHER_FILE, configuration, validate_profile, write_rows
 
 
 CASES = ("no_vehicles", "uncontrolled", "smart_charging", "v2g")
@@ -30,11 +30,11 @@ def build(url):
     ev = cfg["vehicles"]
     profile = imported_profile(url)
     start = datetime(cfg["year"], 1, 1)
-    validate_profile(profile, cfg, weather_path="pvgis_zagreb_tmy.json.gz")
+    validate_profile(profile, cfg, weather_path=WEATHER_FILE)
     for row in profile:
         row["present"] = int(row["present"])
         row["departing_end"] = int(row["departing_end"])
-    write_rows("profiles.csv", profile)
+    write_rows("model_inputs.csv", profile)
     stop = start + timedelta(hours=len(profile))
     available = [int(row["present"]) for row in profile]
     departures = [int(row["departing_end"]) for row in profile]
@@ -105,7 +105,6 @@ def build(url):
         unit(charge, ["building"], [node], ev["charge_efficiency"])
         unit(discharge, [node], ["building"], ev["discharge_efficiency"])
         param("node__to_unit", [node, discharge], "vom_cost", ev["degradation_eur_per_kwh_discharged"])
-        # All EVs share the same synthetic schedule and service obligation across active cases.
         for case in CASES:
             active = case != "no_vehicles"
             param("node", node, "demand", column("travel_kwh") if active else 0, case)

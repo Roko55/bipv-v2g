@@ -10,7 +10,7 @@
   "inputfiles": [
     "inputs.sqlite",
     "config.json",
-    "profiles.csv"
+    "model_inputs.csv"
   ],
   "inputfiles_opt": [],
   "outputfiles": [
@@ -19,7 +19,7 @@
     "solver_status.json",
     "spineopt.log",
     "config.json",
-    "profiles.csv"
+    "model_inputs.csv"
   ],
   "cmdline_args": []
 }

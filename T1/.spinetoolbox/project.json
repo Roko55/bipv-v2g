@@ -92,28 +92,6 @@
         ]
       },
       {
-        "name": "Hourly profiles → Build input database",
-        "from": [
-          "Hourly profiles",
-          "bottom"
-        ],
-        "to": [
-          "Build input database",
-          "bottom"
-        ]
-      },
-      {
-        "name": "Database template → Build input database",
-        "from": [
-          "Database template",
-          "right"
-        ],
-        "to": [
-          "Build input database",
-          "top"
-        ]
-      },
-      {
         "name": "Build input database → SpineOpt and HiGHS",
         "from": [
           "Build input database",
@@ -159,6 +137,17 @@
           "Export annual comparison",
           "left"
         ]
+      },
+      {
+        "name": "Inputs → Build input database",
+        "from": [
+          "Inputs",
+          "bottom"
+        ],
+        "to": [
+          "Build input database",
+          "bottom"
+        ]
       }
     ],
     "jumps": []
@@ -168,7 +157,7 @@
       "type": "Data Connection",
       "x": -600,
       "y": 0,
-      "description": "Zagreb typical meteorological year from PVGIS and synthetic model assumptions.",
+      "description": "Model configuration, PVGIS south-facing irradiance and SpineOpt database template.",
       "file_references": [
         {
           "type": "path",
@@ -178,17 +167,8 @@
         {
           "type": "path",
           "relative": true,
-          "path": "data/pvgis_zagreb_tmy.json.gz"
-        }
-      ],
-      "db_references": []
-    },
-    "Database template": {
-      "type": "Data Connection",
-      "x": -145,
-      "y": -180,
-      "description": "SpineOpt 1.1.1 database schema.",
-      "file_references": [
+          "path": "data/pvgis_zagreb_south_tmy.json.gz"
+        },
         {
           "type": "path",
           "relative": true,
@@ -253,13 +233,37 @@
     },
     "Import profiles": {
       "type": "Importer",
-      "description": "Import the hourly CSV into the Spine Data Store.",
+      "description": "Import seven hourly CSVs into the Spine Data Store.",
       "x": -300,
       "y": 0,
       "specification": "Import hourly profiles",
       "file_selection": [
         [
-          "profiles.csv",
+          "load_ZG_POS1_NA_NA.csv",
+          true
+        ],
+        [
+          "bipv_ZG_POS1_J_demo.csv",
+          true
+        ],
+        [
+          "price_ZG_POS1_NA_NA.csv",
+          true
+        ],
+        [
+          "present_ZG_POS1_NA_NA.csv",
+          true
+        ],
+        [
+          "departing_ZG_POS1_NA_NA.csv",
+          true
+        ],
+        [
+          "travel_ZG_POS1_NA_NA.csv",
+          true
+        ],
+        [
+          "uncontrolled_ZG_POS1_NA_NA.csv",
           true
         ]
       ],
@@ -268,7 +272,7 @@
     },
     "Hourly data": {
       "type": "Data Store",
-      "description": "Hourly series imported from the validated profiles CSV.",
+      "description": "Hourly series imported from the seven profile CSVs.",
       "x": -150,
       "y": 0,
       "url": {

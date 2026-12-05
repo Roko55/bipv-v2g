@@ -8,13 +8,17 @@
   "includes_main_path": "../../../scripts",
   "inputfiles": [
     "config.json",
-    "pvgis_zagreb_tmy.json.gz"
+    "pvgis_zagreb_south_tmy.json.gz"
   ],
   "inputfiles_opt": [],
   "outputfiles": [
-    "config.json",
-    "pvgis_zagreb_tmy.json.gz",
-    "profiles.csv"
+    "load_ZG_POS1_NA_NA.csv",
+    "bipv_ZG_POS1_J_demo.csv",
+    "price_ZG_POS1_NA_NA.csv",
+    "present_ZG_POS1_NA_NA.csv",
+    "departing_ZG_POS1_NA_NA.csv",
+    "travel_ZG_POS1_NA_NA.csv",
+    "uncontrolled_ZG_POS1_NA_NA.csv"
   ],
   "cmdline_args": []
 }

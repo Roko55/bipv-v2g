@@ -41,13 +41,14 @@ def read_dispatch():
 def calculate():
     cfg = configuration()
     ev = cfg["vehicles"]
-    profile = rows("profiles.csv")
+    profile = rows("model_inputs.csv")
     validate_profile(profile, cfg)
     solutions = read_dispatch()
     status = json.loads(Path("solver_status.json").read_bytes())
     site_rows, vehicle_rows, summary = [], [], []
     start = datetime(cfg["year"], 1, 1)
-    red = cfg.get("red_tariff")
+    red = cfg["red_tariff"]
+    rate = red["peak_eur_per_kw_month"]
     monthly = []
     for case in CASES:
         solution = solutions[case]
@@ -62,8 +63,6 @@ def calculate():
         for i, row in enumerate(profile):
             hour = row["hour_cet"]
             time = start + timedelta(hours=i)
-            if datetime.fromisoformat(hour) != time:
-                raise ValueError(f"Clock mismatch {hour}")
             context = f"{case} {hour}"
             present = active and int(row["present"])
             departing = active and int(row["departing_end"])
@@ -121,7 +120,7 @@ def calculate():
             annual["grid_cost_eur"] += cost
             annual["degradation_cost_eur"] += degradation
             annual["peak_grid_kw"] = max(annual["peak_grid_kw"], grid)
-            if red and red["high_start_cet"] <= time.hour < red["high_end_cet"]:
+            if red["high_start_cet"] <= time.hour < red["high_end_cet"]:
                 month_index = time.month - 1
                 vt_peak[month_index] = max(vt_peak[month_index], grid)
         for value in previous.values():
@@ -129,26 +128,23 @@ def calculate():
         expected_departures = ev["count"] * sum(int(row["departing_end"]) for row in profile) if active else 0
         eq(annual["departure_checks"], expected_departures, case + " departure count", 0)
         annual["total_cost_eur"] = annual["grid_cost_eur"] + annual["degradation_cost_eur"]
-        if red:
-            rate = red["peak_eur_per_kw_month"]
-            annual["peak_cost_eur"] = rate * sum(vt_peak)
-            annual["total_cost_eur"] += annual["peak_cost_eur"]
-            monthly.extend(
-                dict(case=case, month=month, vt_peak_kw=peak, peak_cost_eur=rate * peak)
-                for month, peak in enumerate(vt_peak, 1)
-            )
+        annual["peak_cost_eur"] = rate * sum(vt_peak)
+        annual["total_cost_eur"] += annual["peak_cost_eur"]
+        monthly.extend(
+            dict(case=case, month=month, vt_peak_kw=peak, peak_cost_eur=rate * peak)
+            for month, peak in enumerate(vt_peak, 1)
+        )
         eq(annual["total_cost_eur"], status[case]["objective_eur"], case + " objective", 0.02)
         summary.append({"case": case, **annual})
     for lower, upper in ((2, 1), (3, 2)):
         if summary[lower]["total_cost_eur"] > summary[upper]["total_cost_eur"] + 0.02:
             raise ValueError("A more flexible case unexpectedly increased the optimized objective")
-    if red:
-        baseline = {row["month"]: row for row in monthly if row["case"] == "uncontrolled"}
-        for row in monthly:
-            reference = baseline[row["month"]]
-            row["peak_reduction_kw"] = reference["vt_peak_kw"] - row["vt_peak_kw"]
-            row["peak_saving_eur"] = reference["peak_cost_eur"] - row["peak_cost_eur"]
-        write_rows("monthly_peaks.csv", monthly)
+    baseline = {row["month"]: row for row in monthly if row["case"] == "uncontrolled"}
+    for row in monthly:
+        reference = baseline[row["month"]]
+        row["peak_reduction_kw"] = reference["vt_peak_kw"] - row["vt_peak_kw"]
+        row["peak_saving_eur"] = reference["peak_cost_eur"] - row["peak_cost_eur"]
+    write_rows("monthly_peaks.csv", monthly)
     return profile, site_rows, vehicle_rows, summary
 
 

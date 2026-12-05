@@ -9,14 +9,14 @@
   "includes_main_path": "../../../scripts",
   "inputfiles": [
     "config.json",
-    "pvgis_zagreb_tmy.json.gz",
+    "pvgis_zagreb_south_tmy.json.gz",
     "spineopt_template.json"
   ],
   "inputfiles_opt": [],
   "outputfiles": [
     "inputs.sqlite",
     "config.json",
-    "profiles.csv"
+    "model_inputs.csv"
   ],
   "cmdline_args": []
 }

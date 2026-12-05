@@ -29,8 +29,13 @@ METADATA = (
     ),
     (
         "data/pvgis_zagreb_tmy.json.gz",
-        "European Commission JRC PVGIS 5.3 typical meteorological year, SARAH3, Zagreb",
+        "European Commission JRC PVGIS 5.3 typical meteorological year, SARAH3, Zagreb; source for month selection",
         "https://re.jrc.ec.europa.eu/api/v5_3/tmy?lat=45.8150&lon=15.9819&outputformat=json",
+    ),
+    (
+        "data/pvgis_zagreb_south_tmy.json.gz",
+        "JRC PVGIS 5.3 SARAH3 hourly irradiance on a south-facing vertical plane; months selected from the Zagreb TMY",
+        "https://re.jrc.ec.europa.eu/api/v5_3/seriescalc?lat=45.8150&lon=15.9819&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&components=1&pvcalculation=0&angle=90&aspect=0&startyear=2005&endyear=2019",
     ),
     (
         "data/spineopt_template.json",
@@ -59,6 +64,10 @@ def publish(archive, annual_csv):
     entries = [*METADATA]
     entries.extend((path.relative_to(ROOT).as_posix(), "T1 model source or runtime lock", "") for path in model_files)
     entries.append(("WORKFLOW.md", "T1 workflow and data documentation", ""))
+    entries.extend(
+        (f"../{name}", "Repository documentation or Git configuration", "")
+        for name in ("README.md", ".gitignore", ".gitattributes")
+    )
     entries.extend(
         (path.relative_to(ROOT).as_posix(), "SpineOpt 1.1.1 license notice", "https://github.com/spine-tools/SpineOpt.jl/tree/v1.1.1")
         for path in sorted((ROOT / "data/licenses").iterdir())

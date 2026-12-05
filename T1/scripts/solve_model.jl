@@ -17,7 +17,7 @@ function add_monthly_peak_cost!(model, config)
         end
     end
     @objective(model, Min, objective_function(model) + tariff["peak_eur_per_kw_month"] * sum(monthly_peak))
-    return monthly_peak
+    return nothing
 end
 
 function solve_cases(cases)

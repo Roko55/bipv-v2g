@@ -4,7 +4,6 @@
   "floor_area_m2": 2000,
   "glazing_m2": 163.8,
   "bipv_efficiency": 0.06,
-  "ground_albedo": 0.2,
   "import_limit_kw": 90,
   "arrival_hour": 8,
   "departure_hour": 16,
