@@ -43,6 +43,17 @@ The database builder converts energy per unit area to whole-building values. In 
 
 The reference run uses Spine Toolbox 0.10.11 from PyPI with Python 3.12 on Ubuntu 24.04 in WSL. The validation checks all 35,040 hourly building balances and 3,915 vehicle departures across the four scenarios.
 
+## Model assumptions and reproduction
+
+The [2025 network tariff](https://www.hep.hr/ods/UserDocsImages/dokumenti/NTS01012025/poduzetnistvo_NTS_01012025.pdf#page=2) charges for each month's maximum grid import during the day tariff period. The model estimates that peak from hourly data and uses the [Eurostat Croatian business benchmark](https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_205/default/table?lang=en) for the energy price. The weather source is [JRC PVGIS](https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en) using [CM SAF SARAH-3](https://doi.org/10.5676/EUM_SAF_CM/SARAH/V003).
+
+The reference environment uses `spinetoolbox==0.10.11` and `matplotlib==3.11.2`. The Julia environment is provisioned on Ubuntu 24.04 (native or WSL) with `bash T1/julia/setup-wsl.sh PATH_TO_VERIFIED_JULIA_ARCHIVE ABSOLUTE_PATH_TO_T1_JULIA` as root, using the [Julia 1.10.10 Linux archive](https://julialang.org/downloads/oldreleases/). For a Windows Toolbox launch, `BIPV_WSL_DISTRO` selects the distribution if it differs from `Ubuntu-24.04`. [SpineOpt license notices](data/licenses).
+
+- **Command line.** The command `python T1/publish_results.py`, run from the repository root with the Toolbox Python environment, executes T1 and collects the six outputs in `T1/results/`. Ubuntu sessions without a desktop use `QT_QPA_PLATFORM=offscreen`.
+- **Spine Toolbox.** The command `python T1/publish_results.py --prepare` creates the local Data Stores for a fresh checkout. The **Project** action (Shift+F9) runs the workflow after opening `T1/`. The annual CSV appears under **Export annual comparison** and the other five outputs under **Validate results**.
+
+The optimizer can produce different hourly charging schedules with the same optimal costs and monthly peaks.
+
 ## File provenance
 
 `metadata.csv` records each tracked file's origin, recording date and SHA-256. Paths are relative to T1. The script version is an aggregate SHA-256 of the workflow, scripts and Julia environment files. The manifest excludes itself.
