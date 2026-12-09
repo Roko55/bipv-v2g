@@ -1,0 +1,51 @@
+{
+  "project": {
+    "version": 13,
+    "description": "Hourly BIPV window profiles for seven Croatian locations.",
+    "settings": {"enable_execute_all": true},
+    "specifications": {
+      "Tool": [
+        {
+          "type": "path",
+          "relative": true,
+          "path": ".spinetoolbox/specifications/Tool/calculate_and_verify.json"
+        }
+      ]
+    },
+    "connections": [
+      {
+        "name": "T2 inputs to Calculate and verify T2",
+        "from": ["T2 inputs", "right"],
+        "to": ["Calculate and verify T2", "left"]
+      }
+    ],
+    "jumps": []
+  },
+  "items": {
+    "T2 inputs": {
+      "type": "Data Connection",
+      "x": -230,
+      "y": 0,
+      "description": "Site coordinates, glazing parameters and archived PVGIS input manifests.",
+      "file_references": [
+        {"type": "path", "relative": true, "path": "locations.csv"},
+        {"type": "path", "relative": true, "path": "glazing.csv"},
+        {"type": "path", "relative": true, "path": "data/manifest_tmy.json"},
+        {"type": "path", "relative": true, "path": "data/manifest_benchmarks.json"},
+        {"type": "path", "relative": true, "path": "data/manifest_matched.json"}
+      ],
+      "db_references": []
+    },
+    "Calculate and verify T2": {
+      "type": "Tool",
+      "x": 65,
+      "y": 0,
+      "description": "Calculate the full catalogue, validate it and archive the outputs.",
+      "specification": "Calculate and verify T2",
+      "execute_in_work": false,
+      "cmd_line_args": [],
+      "kill_completed_processes": true,
+      "log_process_output": true
+    }
+  }
+}

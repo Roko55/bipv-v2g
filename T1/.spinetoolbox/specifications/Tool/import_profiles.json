@@ -12,7 +12,7 @@
     "pvgis_zagreb_south_tmy.json.gz",
     "spineopt_template.json"
   ],
-  "inputfiles_opt": [],
+  "inputfiles_opt": ["bipv_ZG_POS1_J_aSi.csv"],
   "outputfiles": [
     "inputs.sqlite",
     "config.json",

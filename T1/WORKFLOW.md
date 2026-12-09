@@ -2,11 +2,11 @@
 
 ```mermaid
 flowchart LR
-    I["Inputs<br/>Configuration, PVGIS and SpineOpt schema"] --> P["Hourly profiles<br/>Seven CSV files"]
+    I["Inputs<br/>Configuration, PVGIS, T2 profile and SpineOpt schema"] --> P["Hourly profiles<br/>Seven CSV files"]
     P --> I2["Importer<br/>Import profiles"]
     I2 --> H["Data Store<br/>Hourly data"]
     H --> D["Build input database<br/>Validate imported inputs and write inputs.sqlite"]
-    I -. Configuration, PVGIS and schema .-> D
+    I -. Configuration and source data .-> D
     D --> S["SpineOpt and HiGHS<br/>Dispatch and battery states"]
     S --> V["Validate results<br/>Three CSVs and two charts"]
     V --> A["Data Store<br/>Annual indicators"]
@@ -15,7 +15,7 @@ flowchart LR
 
 ## Hourly input
 
-**Hourly profiles** generates one CSV per input variable using `<variable>_<location>_<archetype>_<orientation>_<glazing>.csv`. `ZG` identifies Zagreb, `POS1` the office archetype, `J` south and `demo` the provisional glazing. `NA` marks a field that does not apply. Each UTF-8, comma-separated CSV has 8,760 rows and two columns, `hour_cet` and the value. Timestamps mark one-hour interval starts in fixed CET (UTC+01:00).
+**Hourly profiles** generates one CSV per input variable using `<variable>_<location>_<archetype>_<orientation>_<glazing>.csv`. `ZG` identifies Zagreb, `POS1` the office archetype, `J` south and `selected` the configured BIPV source. `NA` marks a field that does not apply. Each UTF-8, comma-separated CSV has 8,760 rows and two columns, `hour_cet` and the value. Timestamps mark one-hour interval starts in fixed CET (UTC+01:00).
 
 | File variable | Value column | Meaning and unit |
 |---|---|---|
@@ -27,7 +27,16 @@ flowchart LR
 | `travel` | `travel_kwh` | Travel energy in kWh per vehicle, applied in the first interval away |
 | `uncontrolled` | `uncontrolled_kw_per_vehicle` | Fixed mean grid-side charging power in kW per vehicle |
 
-PVGIS supplies direct, diffuse and ground-reflected irradiance on the south-facing vertical plane. The model sums those components and applies the configured 6% glazing efficiency. The archived TMY identifies the source year for each month of hourly irradiance. The native **Import profiles** item maps the seven CSVs to time-series parameters in **Hourly data**. **Build input database** reads that database and checks the column schema, populated values, hourly clock and schedule. It compares annual office demand with the configured target and annual BIPV with a calculation from the source irradiance. To check the generated CSVs independently, run `python T1/scripts/validate_profile.py PATH_TO_PROFILES_DIRECTORY` from the repository root.
+The `bipv_source` setting in `T1/config.json` selects the BIPV input.
+
+| Value | Source |
+|---|---|
+| `t2` (default) | [Zagreb south-facing vertical a-Si glazing](../T2/results/profiles/bipv_ZG_POS1_J_aSi.csv). T1 transfers the hourly electricity per m² of whole glazing unchanged. |
+| `demo` | The original T1 model. It sums direct, diffuse and ground-reflected irradiance from the archived PVGIS south-facing vertical plane and applies the configured 6% glazing efficiency. |
+
+Both sources use the archived Zagreb PVGIS TMY month selection. The native **Import profiles** item maps the seven CSVs to time-series parameters in **Hourly data**. **Build input database** validates the schema, calendar, schedule, annual office demand and every BIPV value against the selected source. It multiplies BIPV yield by the configured whole-glazing area. To check the generated CSVs independently, run `python T1/scripts/validate_profile.py PATH_TO_PROFILES_DIRECTORY` from the repository root.
+
+[Source comparison across four scenarios](results/bipv_source_comparison.csv). The demo reference is the [original T1 release](https://github.com/Roko55/bipv-v2g/releases/tag/t1). Both sources use the same demand, fleet, tariff and solver settings.
 
 ## SQLite and scenarios
 
@@ -39,7 +48,7 @@ PVGIS supplies direct, diffuse and ground-reflected irradiance on the south-faci
 | Alternatives and scenarios | Shared `Base` parameters plus `no_vehicles`, `uncontrolled`, `smart_charging` or `v2g` overrides |
 | `report` | Hourly unit flows and battery states. SpineOpt writes results to `results.sqlite` and the solver step exposes dispatch and status to the final validator. |
 
-The database builder converts energy per unit area to whole-building values. In a one-hour interval, mean power in kW has the same numerical value as energy in kWh. **Validate results** checks balances, limits, departures and costs. It writes the detailed tables and charts, and saves the annual metrics to **Annual indicators**. The native **Export annual comparison** item writes the annual CSV from that Data Store. The two Data Stores are local working databases and are refreshed each run.
+In a one-hour interval, mean power in kW has the same numerical value as energy in kWh. **Validate results** checks balances, limits, departures and costs. It writes the detailed tables and charts, and saves the annual metrics to **Annual indicators**. The native **Export annual comparison** item writes the annual CSV from that Data Store. The two Data Stores are local working databases and are refreshed each run.
 
 The reference run uses Spine Toolbox 0.10.11 from PyPI with Python 3.12 on Ubuntu 24.04 in WSL. The validation checks all 35,040 hourly building balances and 3,915 vehicle departures across the four scenarios.
 
@@ -50,7 +59,7 @@ The [2025 network tariff](https://www.hep.hr/ods/UserDocsImages/dokumenti/NTS010
 The reference environment uses `spinetoolbox==0.10.11` and `matplotlib==3.11.2`. The Julia environment is provisioned on Ubuntu 24.04 (native or WSL) with `bash T1/julia/setup-wsl.sh PATH_TO_VERIFIED_JULIA_ARCHIVE ABSOLUTE_PATH_TO_T1_JULIA` as root, using the [Julia 1.10.10 Linux archive](https://julialang.org/downloads/oldreleases/). For a Windows Toolbox launch, `BIPV_WSL_DISTRO` selects the distribution if it differs from `Ubuntu-24.04`. [SpineOpt license notices](data/licenses).
 
 - **Command line.** The command `python T1/publish_results.py`, run from the repository root with the Toolbox Python environment, executes T1 and collects the six outputs in `T1/results/`. Ubuntu sessions without a desktop use `QT_QPA_PLATFORM=offscreen`.
-- **Spine Toolbox.** The command `python T1/publish_results.py --prepare` creates the local Data Stores for a fresh checkout. The **Project** action (Shift+F9) runs the workflow after opening `T1/`. The annual CSV appears under **Export annual comparison** and the other five outputs under **Validate results**.
+- **Spine Toolbox.** The command `python T1/publish_results.py --prepare` creates the local Data Stores for a fresh checkout. The **Project** action (Shift+F9) runs the workflow after opening `T1/`. Keep `T2/` beside `T1/` when running the default source. The annual CSV appears under **Export annual comparison** and the other five outputs under **Validate results**.
 
 The optimizer can produce different hourly charging schedules with the same optimal costs and monthly peaks.
 

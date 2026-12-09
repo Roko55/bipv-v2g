@@ -1,0 +1,4 @@
+technology,eta_stc,temp_coefficient_per_c,noct_c,system_loss_fraction,parameter_status,source_url
+aSi,0.028,-0.0019,48,0.10,Onyx GL.01 STC and Pmax coefficient. Assumed NOCT and system loss.,https://onyxsolar.com/images/5.projects/142.sierra-E-facility/sierra-E-facility-curtain-wall-onyx-solar-pv-glass-photovoltaics-bipv-data.pdf
+OPV,0.032,0.0004,48,0.10,ASCA Grey midpoint of 40 Wp per m2 of active film at 80% assumed coverage. Film Pmax coefficient and NOCT. Assumed system loss.,https://solarmuseum.org/wp-content/uploads/2024/03/ASCA_Product_Information.pdf
+cSiRoof,0.200,-0.0040,45,0.10,illustrative crystalline silicon rooftop reference,https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/general-information/data-sources-calculation-methods_en

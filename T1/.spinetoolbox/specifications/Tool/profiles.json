@@ -10,10 +10,10 @@
     "config.json",
     "pvgis_zagreb_south_tmy.json.gz"
   ],
-  "inputfiles_opt": [],
+  "inputfiles_opt": ["bipv_ZG_POS1_J_aSi.csv"],
   "outputfiles": [
     "load_ZG_POS1_NA_NA.csv",
-    "bipv_ZG_POS1_J_demo.csv",
+    "bipv_ZG_POS1_J_selected.csv",
     "price_ZG_POS1_NA_NA.csv",
     "present_ZG_POS1_NA_NA.csv",
     "departing_ZG_POS1_NA_NA.csv",

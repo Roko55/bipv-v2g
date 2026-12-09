@@ -7,9 +7,10 @@ from math import fsum, isfinite
 from pathlib import Path
 
 WEATHER_FILE = "pvgis_zagreb_south_tmy.json.gz"
+T2_PROFILE = Path("results/profiles/bipv_ZG_POS1_J_aSi.csv")
 INPUT_FILES = {
     "load_kwh_m2": "load_ZG_POS1_NA_NA.csv",
-    "bipv_kwh_m2": "bipv_ZG_POS1_J_demo.csv",
+    "bipv_kwh_m2": "bipv_ZG_POS1_J_selected.csv",
     "price_eur_per_kwh": "price_ZG_POS1_NA_NA.csv",
     "present": "present_ZG_POS1_NA_NA.csv",
     "departing_end": "departing_ZG_POS1_NA_NA.csv",
@@ -19,9 +20,12 @@ INPUT_FILES = {
 PROFILE_FIELDS = {"hour_cet", *INPUT_FILES}
 
 
-def rows(path):
+def rows(path, fields=None):
     with open(path, newline="", encoding="utf-8") as file:
-        return list(csv.DictReader(file))
+        reader = csv.DictReader(file)
+        if fields is not None and reader.fieldnames != list(fields):
+            raise ValueError(f"Unexpected columns in {Path(path).name}.")
+        return list(reader)
 
 
 def write_rows(path, data):
@@ -35,7 +39,37 @@ def configuration():
     return json.loads(Path("config.json").read_bytes())
 
 
-def validate_profile(profile, cfg, *, weather_path=None):
+def bipv_source(cfg):
+    source = cfg.get("bipv_source", "demo")
+    if source not in ("demo", "t2"):
+        raise ValueError("bipv_source must be 'demo' or 't2'.")
+    return source
+
+
+def selected_bipv(hours, cfg, weather_path, t2_path):
+    if bipv_source(cfg) == "demo":
+        return bipv_generation(hours, cfg, weather_path)
+    return t2_generation(hours, t2_path)
+
+
+def t2_generation(hours, path):
+    profile = rows(path, ("hour_cet", "bipv_kwh_m2", "poa_w_m2"))
+    if len(profile) != len(hours):
+        raise ValueError("The T2 BIPV CSV must contain exactly 8,760 hours.")
+    for time, row in zip(hours, profile, strict=True):
+        if row["hour_cet"] != time.isoformat() or None in row:
+            raise ValueError(f"Invalid T2 BIPV CSV row for {time.isoformat()}.")
+        for field in ("bipv_kwh_m2", "poa_w_m2"):
+            try:
+                value = float(row[field])
+            except (TypeError, ValueError):
+                raise ValueError(f"Invalid T2 {field} at {time.isoformat()}.") from None
+            if not isfinite(value) or value < 0:
+                raise ValueError(f"Invalid T2 {field} at {time.isoformat()}.")
+        yield float(row["bipv_kwh_m2"])
+
+
+def validate_profile(profile, cfg, *, weather_path=None, t2_path=None):
     if len(profile) != 8760:
         raise ValueError(f"Unexpected number of hours: {len(profile)}")
     start = datetime(cfg["year"], 1, 1)
@@ -64,12 +98,13 @@ def validate_profile(profile, cfg, *, weather_path=None):
     annual_load = fsum(float(row["load_kwh_m2"]) for row in profile)
     if not math.isclose(annual_load, cfg["office_profile"]["annual_kwh_per_m2"], rel_tol=0, abs_tol=1e-8):
         raise ValueError(f"Annual office demand differs from the configured target: {annual_load:g} kWh/m^2")
-    if weather_path is not None:
+    if weather_path is not None or t2_path is not None:
         hours = [start + timedelta(hours=index) for index in range(len(profile))]
-        expected = fsum(bipv_generation(hours, cfg, weather_path))
-        annual_bipv = fsum(float(row["bipv_kwh_m2"]) for row in profile)
-        if not math.isclose(annual_bipv, expected, rel_tol=0, abs_tol=1e-8):
-            raise ValueError(f"Annual BIPV generation differs from PVGIS: {annual_bipv:g} vs {expected:g} kWh/m^2")
+        source = bipv_source(cfg)
+        expected = selected_bipv(hours, cfg, weather_path, t2_path)
+        for row, value in zip(profile, expected, strict=True):
+            if not math.isclose(float(row["bipv_kwh_m2"]), value, rel_tol=0, abs_tol=1e-10):
+                raise ValueError(f"Imported {source} BIPV differs from its source at {row['hour_cet']}.")
 
 
 def bipv_generation(hours, config, weather_path):
@@ -101,7 +136,7 @@ def validate_inputs(config):
     for field in ("glazing_m2", "import_limit_kw"):
         if not isfinite(config[field]) or config[field] < 0:
             raise ValueError(f"{field} must be finite and nonnegative.")
-    if not 0 <= config["bipv_efficiency"] <= 1:
+    if bipv_source(config) == "demo" and not 0 <= config["bipv_efficiency"] <= 1:
         raise ValueError("bipv_efficiency must be a fraction from zero to one.")
     if not 0 <= config["arrival_hour"] < config["departure_hour"] < 24:
         raise ValueError("The departure must follow arrival within the same day.")
@@ -165,7 +200,7 @@ def generate():
         raise ValueError("The monthly peak rate must be finite and positive.")
 
     profile = []
-    bipv = bipv_generation(hours, config, WEATHER_FILE)
+    bipv = selected_bipv(hours, config, WEATHER_FILE, T2_PROFILE.name)
     for local, weight, generation in zip(hours, hourly_weights, bipv, strict=True):
         h = local.hour
         workday = local.weekday() < 5

@@ -157,7 +157,7 @@
       "type": "Data Connection",
       "x": -600,
       "y": 0,
-      "description": "Model configuration, PVGIS south-facing irradiance and SpineOpt database template.",
+      "description": "Model configuration, BIPV source data and the SpineOpt database template.",
       "file_references": [
         {
           "type": "path",
@@ -168,6 +168,11 @@
           "type": "path",
           "relative": true,
           "path": "data/pvgis_zagreb_south_tmy.json.gz"
+        },
+        {
+          "type": "path",
+          "relative": true,
+          "path": "../T2/results/profiles/bipv_ZG_POS1_J_aSi.csv"
         },
         {
           "type": "path",
@@ -243,7 +248,7 @@
           true
         ],
         [
-          "bipv_ZG_POS1_J_demo.csv",
+          "bipv_ZG_POS1_J_selected.csv",
           true
         ],
         [

@@ -4,6 +4,7 @@ import argparse
 import csv
 from datetime import date
 import hashlib
+import json
 import os
 import shutil
 import subprocess
@@ -62,6 +63,8 @@ def publish(archive, annual_csv):
         "julia/Project.toml", "julia/Manifest.toml", "julia/setup-wsl.sh", "publish_results.py",
     ))
     entries = [*METADATA]
+    if json.loads((ROOT / "config.json").read_bytes()).get("bipv_source", "demo") == "t2":
+        entries.append(("../T2/results/profiles/bipv_ZG_POS1_J_aSi.csv", "Selected hourly T2 BIPV profile", ""))
     entries.extend((path.relative_to(ROOT).as_posix(), "T1 model source or runtime lock", "") for path in model_files)
     entries.append(("WORKFLOW.md", "T1 workflow and data documentation", ""))
     entries.extend(
@@ -74,6 +77,10 @@ def publish(archive, annual_csv):
     )
     entries.append((f"results/{RESULTS[0]}", "T1 Spine Toolbox: Export annual comparison", ""))
     entries.extend((f"results/{name}", "T1 Spine Toolbox: Validate results", "") for name in RESULTS[1:])
+    comparison = "results/bipv_source_comparison.csv"
+    if (ROOT / comparison).is_file():
+        entries.append((comparison, "Reference comparison of the original T1 demo and the T2 profile",
+                        "https://github.com/Roko55/bipv-v2g/releases/tag/t1"))
     digests = {name: hashlib.sha256((ROOT / name).read_bytes()).hexdigest() for name, _, _ in entries}
     version = hashlib.sha256("".join(digests[path.relative_to(ROOT).as_posix()] for path in model_files).encode()).hexdigest()
     recorded_date = date.today().isoformat()

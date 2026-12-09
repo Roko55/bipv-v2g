@@ -1,0 +1,47 @@
+name: Validate T1 and T2
+
+on:
+  push:
+    branches: [main, t1-t2-integration]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify ${{ matrix.source }} source
+    strategy:
+      fail-fast: false
+      matrix:
+        source: [demo, t2]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    env:
+      QT_QPA_PLATFORM: offscreen
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Install runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends libegl1 libgl1 libdbus-1-3 libxkbcommon0 libxcb-cursor0 libglib2.0-0t64 libxcomposite1 libxdamage1 libxrandr2 libxtst6 libasound2t64 libnss3 libnspr4 fonts-dejavu-core
+          python3.12 -m venv "$RUNNER_TEMP/bipv"
+          "$RUNNER_TEMP/bipv/bin/python" -m pip install -r T2/requirements.txt
+      - name: Install the pinned T1 solver runtime
+        run: |
+          archive="$RUNNER_TEMP/julia-1.10.10-linux-x86_64.tar.gz"
+          curl --fail --location --retry 3 https://julialang-s3.julialang.org/bin/linux/x64/1.10/julia-1.10.10-linux-x86_64.tar.gz --output "$archive"
+          echo "6a78a03a71c7ab792e8673dc5cedb918e037f081ceb58b50971dfb7c64c5bf81  $archive" | sha256sum --check
+          sudo bash T1/julia/setup-wsl.sh "$archive" "$PWD/T1/julia"
+          sudo chown -R "$(id -u):$(id -g)" /opt/bipv/julia-depot
+      - name: Verify the selected input and solve the four T1 scenarios
+        run: |
+          flags=()
+          if [ "$BIPV_SOURCE" = t2 ]; then flags+=(--catalogue); fi
+          "$RUNNER_TEMP/bipv/bin/python" qa/verify.py --source "$BIPV_SOURCE" --solve "${flags[@]}"
+        env:
+          BIPV_SOURCE: ${{ matrix.source }}

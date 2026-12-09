@@ -6,7 +6,7 @@ import sys
 from spinedb_api import DatabaseMapping, export_data, import_data
 from spinedb_api.parameter_value import DateTime, Duration, TimeSeriesFixedResolution, TimeSeriesVariableResolution
 
-from profiles import WEATHER_FILE, configuration, validate_profile, write_rows
+from profiles import T2_PROFILE, WEATHER_FILE, configuration, validate_profile, write_rows
 
 
 CASES = ("no_vehicles", "uncontrolled", "smart_charging", "v2g")
@@ -30,7 +30,7 @@ def build(url):
     ev = cfg["vehicles"]
     profile = imported_profile(url)
     start = datetime(cfg["year"], 1, 1)
-    validate_profile(profile, cfg, weather_path=WEATHER_FILE)
+    validate_profile(profile, cfg, weather_path=WEATHER_FILE, t2_path=T2_PROFILE.name)
     for row in profile:
         row["present"] = int(row["present"])
         row["departing_end"] = int(row["departing_end"])

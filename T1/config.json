@@ -3,6 +3,7 @@
   "site": "Zagreb",
   "floor_area_m2": 2000,
   "glazing_m2": 163.8,
+  "bipv_source": "t2",
   "bipv_efficiency": 0.06,
   "import_limit_kw": 90,
   "arrival_hour": 8,

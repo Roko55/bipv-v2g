@@ -1,0 +1,65 @@
+[
+  {
+    "kind": "tmy",
+    "site": "ZG",
+    "plane": "horizontal",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/tmy?lat=45.8150&lon=15.9819&outputformat=json",
+    "snapshot": "data/tmy/ZG.json.gz",
+    "sha256": "788bf809d299b817ec3e91289a570eafbf6de2aa19fe740c910fd3227c72ace9",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "tmy",
+    "site": "OS",
+    "plane": "horizontal",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/tmy?lat=45.5550&lon=18.6955&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&startyear=2005&endyear=2023",
+    "snapshot": "data/tmy/OS.json.gz",
+    "sha256": "1ffa651e3e405253030cbd37f6e5b0909201158c37902a8f2e44c3b2d72d7807",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "tmy",
+    "site": "VZ",
+    "plane": "horizontal",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/tmy?lat=46.3057&lon=16.3366&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&startyear=2005&endyear=2023",
+    "snapshot": "data/tmy/VZ.json.gz",
+    "sha256": "e14b6805c7ea11d6b64b73ba807abbee9560bcc457c7eeed251843362bdd55cf",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "tmy",
+    "site": "GS",
+    "plane": "horizontal",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/tmy?lat=44.5469&lon=15.3747&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&startyear=2005&endyear=2023",
+    "snapshot": "data/tmy/GS.json.gz",
+    "sha256": "d8b7a7dd925a30d4256b92b952b9bdb17a878e7c848d92f6e212c280f0ea8d27",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "tmy",
+    "site": "RI",
+    "plane": "horizontal",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/tmy?lat=45.3271&lon=14.4422&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&startyear=2005&endyear=2023",
+    "snapshot": "data/tmy/RI.json.gz",
+    "sha256": "b3a658fbbbfbee9b237a2bef1fa59a236bedf0e7a046b5bf50de9e6d93c95e11",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "tmy",
+    "site": "ST",
+    "plane": "horizontal",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/tmy?lat=43.5081&lon=16.4402&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&startyear=2005&endyear=2023",
+    "snapshot": "data/tmy/ST.json.gz",
+    "sha256": "65fd44cf609ee0519f2d2911f0cf44c586df21d425212b5dfd22d526f9c58aa5",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "tmy",
+    "site": "DU",
+    "plane": "horizontal",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/tmy?lat=42.6507&lon=18.0944&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&startyear=2005&endyear=2023",
+    "snapshot": "data/tmy/DU.json.gz",
+    "sha256": "bb03d08abe016e3a0e41363cd63edf3881e567942da0c60e3dcb4737255278ef",
+    "date": "2026-12-01"
+  }
+]

@@ -1,0 +1,19 @@
+{
+  "name": "Calculate and verify T2",
+  "tooltype": "python",
+  "description": "Calculate and verify the full annual T2 catalogue.",
+  "includes": [
+    "run_spine_workflow.py"
+  ],
+  "includes_main_path": "../../..",
+  "inputfiles": [],
+  "inputfiles_opt": [],
+  "outputfiles": [
+    "spine_results/annual_and_seasonal_yield.csv",
+    "spine_results/pvgis_validation.csv",
+    "spine_results/metadata.csv",
+    "spine_results/*.png",
+    "spine_results/profiles/*.csv"
+  ],
+  "cmdline_args": []
+}

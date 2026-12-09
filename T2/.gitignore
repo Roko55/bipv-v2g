@@ -1,0 +1,4 @@
+__pycache__/
+.spinetoolbox/items/
+.spinetoolbox/local/
+spine_results/

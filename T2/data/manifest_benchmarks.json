@@ -1,0 +1,317 @@
+[
+  {
+    "kind": "vertical_pvgis",
+    "site": "ZG",
+    "plane": "J",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=45.8150&lon=15.9819&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=0",
+    "snapshot": "data/pvgis_reference/ZG_J.json.gz",
+    "sha256": "a07dbc85c50ec23baf7eb12131d7e2786a8ee8b048c4809307de2ca730dbe88b",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "vertical_pvgis",
+    "site": "ZG",
+    "plane": "I",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=45.8150&lon=15.9819&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=-90",
+    "snapshot": "data/pvgis_reference/ZG_I.json.gz",
+    "sha256": "8a86423f291a140cb3e88387eedea8df54642ff3e7af06dd3cb49fa19f21af44",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "vertical_pvgis",
+    "site": "ZG",
+    "plane": "Z",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=45.8150&lon=15.9819&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=90",
+    "snapshot": "data/pvgis_reference/ZG_Z.json.gz",
+    "sha256": "57dae0d266cbf9d38a5a14b5a80ae787d70d48a3708dcf1e2d485bb1fce0ff46",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "vertical_pvgis",
+    "site": "ZG",
+    "plane": "S",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=45.8150&lon=15.9819&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=180",
+    "snapshot": "data/pvgis_reference/ZG_S.json.gz",
+    "sha256": "aa46e0fef1e50d9bffcbab1a606839ffe1271b2f0ff80c25f9c1f5ccea292793",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "roof_pvgis",
+    "site": "ZG",
+    "plane": "roof",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=45.8150&lon=15.9819&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&optimalinclination=1&aspect=0",
+    "snapshot": "data/pvgis_reference/ZG_roof.json.gz",
+    "sha256": "c2b19a548fa01284dff7021e6cae612ae776dc8e6274d1ffc6c527aa4a11e3e3",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "vertical_pvgis",
+    "site": "OS",
+    "plane": "J",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=45.5550&lon=18.6955&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=0",
+    "snapshot": "data/pvgis_reference/OS_J.json.gz",
+    "sha256": "a5109f7eaa817a64cade2e185e2c373a3716f5151dacf1ffa0175c98c6535828",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "vertical_pvgis",
+    "site": "OS",
+    "plane": "I",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=45.5550&lon=18.6955&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=-90",
+    "snapshot": "data/pvgis_reference/OS_I.json.gz",
+    "sha256": "1dba43eca9632c30651ec16b94ab3f8d84e1258ff747f4216d1fb9b5f938b276",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "vertical_pvgis",
+    "site": "OS",
+    "plane": "Z",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=45.5550&lon=18.6955&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=90",
+    "snapshot": "data/pvgis_reference/OS_Z.json.gz",
+    "sha256": "e39ff4315ea998387e200d64733206915cdd2c8682fa147cdb45e7dbaeff8f66",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "vertical_pvgis",
+    "site": "OS",
+    "plane": "S",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=45.5550&lon=18.6955&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=180",
+    "snapshot": "data/pvgis_reference/OS_S.json.gz",
+    "sha256": "bad77bcc1b1bf0f59047d2659ffcaa1509559dd55ea2f34464a355cdb07a0d3d",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "roof_pvgis",
+    "site": "OS",
+    "plane": "roof",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=45.5550&lon=18.6955&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&optimalinclination=1&aspect=0",
+    "snapshot": "data/pvgis_reference/OS_roof.json.gz",
+    "sha256": "c6d778ea4ef7da8f9962e29d93c3f862beda4f8218399f9d6b425dd90f7c1247",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "vertical_pvgis",
+    "site": "VZ",
+    "plane": "J",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=46.3057&lon=16.3366&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=0",
+    "snapshot": "data/pvgis_reference/VZ_J.json.gz",
+    "sha256": "dcfdf6ebff8501b3bc088f8688865a655c4b635fa49b27a9ef31e79f5ccf4506",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "vertical_pvgis",
+    "site": "VZ",
+    "plane": "I",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=46.3057&lon=16.3366&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=-90",
+    "snapshot": "data/pvgis_reference/VZ_I.json.gz",
+    "sha256": "0a85ed35631ffce9086272471193c827a0fd1ef8ad5bfd09521a76493a4293ca",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "vertical_pvgis",
+    "site": "VZ",
+    "plane": "Z",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=46.3057&lon=16.3366&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=90",
+    "snapshot": "data/pvgis_reference/VZ_Z.json.gz",
+    "sha256": "b5d1a5e15ac198dd3f79e6af8a13ad5a0bedeb0d861cc12c8b1dcdefa7a0bf71",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "vertical_pvgis",
+    "site": "VZ",
+    "plane": "S",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=46.3057&lon=16.3366&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=180",
+    "snapshot": "data/pvgis_reference/VZ_S.json.gz",
+    "sha256": "a0b2614cdbc5a95e913d21b5fa32d4389b3be45170f6699985678895b5ee902d",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "roof_pvgis",
+    "site": "VZ",
+    "plane": "roof",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=46.3057&lon=16.3366&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&optimalinclination=1&aspect=0",
+    "snapshot": "data/pvgis_reference/VZ_roof.json.gz",
+    "sha256": "c97b3e7865af1d55cbf5adb73b77779ad9e22ab104f5ff349f5c30b445892009",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "vertical_pvgis",
+    "site": "GS",
+    "plane": "J",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=44.5469&lon=15.3747&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=0",
+    "snapshot": "data/pvgis_reference/GS_J.json.gz",
+    "sha256": "0d1cd8736ea5dee3338593d3a0c9c636ad9c4f8efa89c6da2a1bf1daa34fa4c3",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "vertical_pvgis",
+    "site": "GS",
+    "plane": "I",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=44.5469&lon=15.3747&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=-90",
+    "snapshot": "data/pvgis_reference/GS_I.json.gz",
+    "sha256": "3abdd10b99e8047b4550a7d96e7634d30b2ff2667ae488690f38e75be800e269",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "vertical_pvgis",
+    "site": "GS",
+    "plane": "Z",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=44.5469&lon=15.3747&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=90",
+    "snapshot": "data/pvgis_reference/GS_Z.json.gz",
+    "sha256": "9f5b171a01e4293af84efbbdcd47a2347a3130a24befbc74ebf20a4a8e29d69b",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "vertical_pvgis",
+    "site": "GS",
+    "plane": "S",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=44.5469&lon=15.3747&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=180",
+    "snapshot": "data/pvgis_reference/GS_S.json.gz",
+    "sha256": "d7d342c434a16cadd43cb142b5a5d2efa9a9c06fa93c74f0bf61152f01973e85",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "roof_pvgis",
+    "site": "GS",
+    "plane": "roof",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=44.5469&lon=15.3747&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&optimalinclination=1&aspect=0",
+    "snapshot": "data/pvgis_reference/GS_roof.json.gz",
+    "sha256": "0ac212648af1dc30f64833a833d35d8ffda0be7961a3916be4d525f6761d6f6a",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "vertical_pvgis",
+    "site": "RI",
+    "plane": "J",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=45.3271&lon=14.4422&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=0",
+    "snapshot": "data/pvgis_reference/RI_J.json.gz",
+    "sha256": "1ca11432bc490ac29471129d2969aff2ffbec8cc70250cd9093cea599b46dcd6",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "vertical_pvgis",
+    "site": "RI",
+    "plane": "I",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=45.3271&lon=14.4422&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=-90",
+    "snapshot": "data/pvgis_reference/RI_I.json.gz",
+    "sha256": "a3aec2bf5682b44c10d7937d9c1360aa580600344251c95c91f038f535682dad",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "vertical_pvgis",
+    "site": "RI",
+    "plane": "Z",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=45.3271&lon=14.4422&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=90",
+    "snapshot": "data/pvgis_reference/RI_Z.json.gz",
+    "sha256": "1aaa3184932e6348851a5f018d8150ba0b6ff4a2c5229b9d0e3aa9baecc25d7c",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "vertical_pvgis",
+    "site": "RI",
+    "plane": "S",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=45.3271&lon=14.4422&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=180",
+    "snapshot": "data/pvgis_reference/RI_S.json.gz",
+    "sha256": "f612e1d4c117d4418df0a888399ddde4f9b218d012644c32aaaaebedfa8bbd73",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "roof_pvgis",
+    "site": "RI",
+    "plane": "roof",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=45.3271&lon=14.4422&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&optimalinclination=1&aspect=0",
+    "snapshot": "data/pvgis_reference/RI_roof.json.gz",
+    "sha256": "a33e9274a54b5f8f183f46867fd99668888c1955c326c39759ef918f943a42c1",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "vertical_pvgis",
+    "site": "ST",
+    "plane": "J",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=43.5081&lon=16.4402&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=0",
+    "snapshot": "data/pvgis_reference/ST_J.json.gz",
+    "sha256": "af26b9e1254601bb89f333ea03f046fa646f0e51d509d75da00211c6cf0dc7e7",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "vertical_pvgis",
+    "site": "ST",
+    "plane": "I",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=43.5081&lon=16.4402&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=-90",
+    "snapshot": "data/pvgis_reference/ST_I.json.gz",
+    "sha256": "6ab72eeb86a9b253040627b6fe312f2eb6966b45bf02f99852441fcd3192008d",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "vertical_pvgis",
+    "site": "ST",
+    "plane": "Z",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=43.5081&lon=16.4402&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=90",
+    "snapshot": "data/pvgis_reference/ST_Z.json.gz",
+    "sha256": "92ddfe4b01463635cf4008e501c938fc3a1fe5e851880bd60f5e6f922c6147ad",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "vertical_pvgis",
+    "site": "ST",
+    "plane": "S",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=43.5081&lon=16.4402&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=180",
+    "snapshot": "data/pvgis_reference/ST_S.json.gz",
+    "sha256": "3677024ce650afb561a0a07851c4077996e169dd86f842739b92c74ed7d3249d",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "roof_pvgis",
+    "site": "ST",
+    "plane": "roof",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=43.5081&lon=16.4402&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&optimalinclination=1&aspect=0",
+    "snapshot": "data/pvgis_reference/ST_roof.json.gz",
+    "sha256": "10f291364347e6e0861a25c65aafb7d8bf18d13042371adb97b8a29bdead477a",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "vertical_pvgis",
+    "site": "DU",
+    "plane": "J",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=42.6507&lon=18.0944&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=0",
+    "snapshot": "data/pvgis_reference/DU_J.json.gz",
+    "sha256": "81eee3c5fcb31e60f7e2d52ce941db38bb37d3ee40d9307e16fb9234c9765c68",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "vertical_pvgis",
+    "site": "DU",
+    "plane": "I",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=42.6507&lon=18.0944&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=-90",
+    "snapshot": "data/pvgis_reference/DU_I.json.gz",
+    "sha256": "be769978194ec75a5d21fcda1244f02d8f4768764407aebbdcb4e427c5c9a61a",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "vertical_pvgis",
+    "site": "DU",
+    "plane": "Z",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=42.6507&lon=18.0944&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=90",
+    "snapshot": "data/pvgis_reference/DU_Z.json.gz",
+    "sha256": "202295b6ecef4313302a761724a4dcd7b1284e64488a3f8b3a1a06ca941949e3",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "vertical_pvgis",
+    "site": "DU",
+    "plane": "S",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=42.6507&lon=18.0944&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&angle=90&aspect=180",
+    "snapshot": "data/pvgis_reference/DU_S.json.gz",
+    "sha256": "f34d9cd1d74b0f7abc5b7d6172cfc85c4ce13916e3f77d6de9b81aea180eca45",
+    "date": "2026-12-01"
+  },
+  {
+    "kind": "roof_pvgis",
+    "site": "DU",
+    "plane": "roof",
+    "source_url": "https://re.jrc.ec.europa.eu/api/v5_3/PVcalc?lat=42.6507&lon=18.0944&raddatabase=PVGIS-SARAH3&usehorizon=1&outputformat=json&peakpower=1&loss=0&optimalinclination=1&aspect=0",
+    "snapshot": "data/pvgis_reference/DU_roof.json.gz",
+    "sha256": "ccf25911587d99b9276e4e681f1eda9a3aab8dd6e0ff18334786326476f3a018",
+    "date": "2026-12-01"
+  }
+]
